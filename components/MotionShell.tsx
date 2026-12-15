@@ -36,7 +36,14 @@ export default function MotionShell({ children }: { children: React.ReactNode })
             opacity: 1,
             duration: 0.85,
             ease: 'power3.out',
-            scrollTrigger: { trigger: node, start: 'top 88%', once: true },
+            scrollTrigger: {
+              trigger: node,
+              start: 'top 88%',
+              once: true,
+              // Lets CSS choreography (broken chain connecting, trust flow
+              // line, roadmap) play when the block actually arrives.
+              onEnter: () => node.classList.add('is-inview'),
+            },
           },
         );
       });

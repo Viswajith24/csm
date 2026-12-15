@@ -121,3 +121,43 @@ npm run dev
 
 Then open http://localhost:3000 and scroll slowly through the hero — then
 scroll back up and watch him turn around.
+
+## Investor narrative below the hero (Dec 2026)
+
+Everything below the bridge hero is now structured as an investor story —
+each chapter earns the next scroll, with a slim chapter rail (desktop) and
+reading-progress bar tracking where you are:
+
+- **The gap** — the five disconnected systems (Learning × Practice × Proof ×
+  Hiring × Follow-up) visibly connect as the section arrives, above the three
+  problem cards (readiness, visibility, trust).
+- **Why now — the signals** — the sourced stats as animated data
+  visualisation: the 9% vs 68% Day-1 readiness perception gap (HirePro 2026)
+  as comparison bars, 42.6% employable (Mercer 2025) as a donut, ~75% of HEIs
+  not industry-ready (TeamLease EdTech 2026) and 21% of corporates beyond
+  CGPA (HirePro 2026) as bars, with the source-context caveat kept prominent.
+- **Solution** — an interactive Learn → Practise → Demonstrate → Connect
+  stepper (click, hover, arrow keys, or gentle auto-advance that pauses on
+  interaction) with the 3D model for each step and its evidence output.
+- **Ecosystem** — Practice, Jobs and College Command Centre cards with honest
+  status badges (in development / internal testing; product direction) and
+  illustrative mini interface sketches. No invented metrics.
+- **Who it serves** — keyboard-accessible Candidates / Recruiters / Colleges
+  tabs with illustrative product windows.
+- **Trust moat** — cinematic dark Integrity Engine section: 3D shield, the
+  four-step fair-verification flow animating in, and the "automated flags are
+  not proof of misconduct" disclaimer kept prominent.
+- **Career Passport** — a tilting holographic passport card whose skill,
+  project, learning and experience entries appear as it arrives.
+- **Business model** — who pays and why for student, recruiter and
+  institutional plans, plus a "what we are validating — not assuming" panel
+  (pricing, unit economics, willingness to pay, repeat usage).
+- **Roadmap** — Now → Next → Then → Throughout validation timeline echoing
+  the bridge, with early-stage honesty intact.
+- **Finale** — sunset closing with the bridge arc, "Download the investor
+  brief" (the existing PDF asset), start-a-conversation and walk-the-bridge
+  CTAs, and a full footer.
+
+Interactive pieces live in `components/InvestorInteractive.tsx`; all animation
+respects `prefers-reduced-motion`, pauses off-screen where applicable, and
+the page remains fully responsive with no horizontal overflow.
