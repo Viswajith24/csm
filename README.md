@@ -71,3 +71,53 @@ Verification note: source files and assets are packaged. A full Next.js build co
 
 ## Hero overlap correction
 The hero headline and collage now occupy separate desktop zones. The headline has a controlled maximum width and responsive type scale; the collage sits in its own right-hand visual column. Tablet and mobile layouts stack the collage beneath the copy so it cannot overlap the headline.
+
+## Redesign: modern minimal + 3D bridge journey
+
+The homepage has been redesigned to a modern, minimal marketing layout while
+keeping all existing content, statistics (with sources) and integrity caveats.
+
+- **3D hero journey (`components/Bridge3D.tsx`)** — the first viewport is a
+  living cinematic Three.js world filling the whole hero, sky included: a
+  university (columns, clock tower, flag, banners) on one side, a glass
+  corporate office on the other, and an arched bridge over a shimmering river
+  between them, with layered skyline/hills, drifting clouds, birds,
+  pollen/fireflies, a sail boat, swaying trees and foreground foliage.
+  Scrolling down walks the realistic character (natural proportions, shirt,
+  jeans, sneakers, backpack) from the college gate across the bridge to the
+  office door — and the world travels with him: dawn warmth at the university,
+  bright golden light mid-bridge, then a rich sunset as office windows, bridge
+  lamps and the entrance light up. Glowing skill checkpoints (Learn →
+  Practise → Demonstrate → Connect) collect in sequence with evidence cards,
+  leaving a trail of light behind him. Staged text — "Where you begin." →
+  "What you can do." → "Where you go." — a dawn/golden-hour/sunset chip and a
+  University → Corporate office progress bar track the journey. Scrolling back
+  up turns him around and he walks back towards college, with the sky, lights
+  and checkpoints all reversing; he only walks while you scroll and eases to a
+  stop when you stop. No external 3D model files are downloaded; everything is
+  built in code. `three` is the only new runtime dependency.
+- **3D models across the page (`components/Model3D.tsx`)** — rotating book,
+  target, verified badge and connected-nodes models for Learn / Practise /
+  Demonstrate / Connect, a trust shield for the Integrity Engine, and a
+  pointer-tilting Career Passport. Models render only while on screen, cap
+  pixel ratio and dispose cleanly.
+- **Modern minimal restyle (`app/page.tsx`, `app/globals.css`)** — sentence-case
+  headlines with normal word spacing, sticky header with a clear CTA, clean
+  cards, readable labels and contrast, a proper footer with repeated
+  navigation, and the previous scroll-pinned kinetic section condensed into a
+  short "Don't just learn. Make skills visible." band. Cream / deep-green /
+  emerald identity and sparing italic-serif accents are kept.
+- **Accessibility & fallbacks** — all copy is real HTML text (canvases are
+  `aria-hidden`), `prefers-reduced-motion` gets the static sunset scene with all journey
+  text readable, and if WebGL is unavailable the original bridge photograph is
+  shown instead. Fully responsive with no horizontal overflow.
+
+Run it the usual way:
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000 and scroll slowly through the hero — then
+scroll back up and watch him turn around.
