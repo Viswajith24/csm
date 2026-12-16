@@ -11,7 +11,9 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
  * bridge, glass corporate towers right, sunset) used as a full-bleed 2D
  * image. The man baked into the photograph is covered by a feathered
  * sky patch matched to the photo, so the only person on the bridge is
- * the animated 2D character: a side-profile young man with a backpack
+ * the animated 2D character: a slim, backlit side-profile young man
+ * matching the original photograph's walker (light shirt, dark
+ * trousers and backpack, warm silhouette at the photo's own scale)
  * whose legs and arms swing in a walk cycle as scrolling carries him
  * from the university to the corporate office. Scrolling back up flips
  * him around and he walks back towards college. He only walks while
@@ -213,8 +215,8 @@ export default function Bridge2D() {
       const sin = Math.sin(walkPhase);
       const cos = Math.cos(walkPhase);
       /* Legs: opposite swing; knees bend as each leg swings through. */
-      setLimb('legNear', -sin * 27 * amp - 2 * (1 - amp), 60, 84);
-      setLimb('legFar', sin * 27 * amp + 3 * (1 - amp), 56, 84);
+      setLimb('legNear', -sin * 27 * amp - 8 * (1 - amp), 60, 84);
+      setLimb('legFar', sin * 27 * amp + 9 * (1 - amp), 56, 84);
       setLimb('shinNear', (6 + 40 * Math.pow(Math.max(0, cos), 1.5)) * amp + 2 * (1 - amp), 60, 116);
       setLimb('shinFar', (6 + 40 * Math.pow(Math.max(0, -cos), 1.5)) * amp + 2 * (1 - amp), 56, 116);
       /* Arms swing opposite the same-side leg; elbows stay softly bent. */
@@ -340,22 +342,34 @@ export default function Bridge2D() {
           <div ref={guyRef} className="bridge2d-guy" aria-hidden="true">
             <div ref={flipRef} className="bridge2d-guy-flip">
               <svg viewBox="0 0 120 160" className="bridge2d-guy-svg">
+                <defs>
+                  <linearGradient id="guy-shirt-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#b7a58c" />
+                    <stop offset="0.45" stopColor="#e9ddc9" />
+                    <stop offset="1" stopColor="#96805f" />
+                  </linearGradient>
+                  <linearGradient id="guy-pack-grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#241a12" />
+                    <stop offset="0.55" stopColor="#4a3826" />
+                    <stop offset="1" stopColor="#2e2117" />
+                  </linearGradient>
+                </defs>
                 <ellipse
                   data-limb="shadow"
                   cx="0"
                   cy="0"
-                  rx="24"
-                  ry="4.5"
+                  rx="20"
+                  ry="3.6"
                   className="guy-shadow"
                   transform="translate(60 154)"
                 />
                 <g data-limb="body">
                   {/* far arm */}
                   <g data-limb="armFar">
-                    <path d="M57 46 L57 62" className="guy-sleeve guy-far" />
+                    <path d="M57 46 L57 61" className="guy-sleeve guy-far" />
                     <g data-limb="foreFar">
-                      <path d="M57 60 L58 84" className="guy-skin-line guy-far" />
-                      <circle cx="58" cy="87" r="4.4" className="guy-skin guy-far" />
+                      <path d="M57 59 L58 83" className="guy-skin-line guy-far" />
+                      <circle cx="58" cy="86" r="3.2" className="guy-skin guy-far" />
                     </g>
                   </g>
                   {/* far leg */}
@@ -363,51 +377,56 @@ export default function Bridge2D() {
                     <path d="M56 84 L56 116" className="guy-thigh guy-far" />
                     <g data-limb="shinFar">
                       <path d="M56 114 L56 144" className="guy-shin guy-far" />
-                      <path d="M50 144 h17 q6 0 6 5 q0 3 -4 3 h-19 z" className="guy-shoe guy-far" />
+                      <path d="M51 144 h15 q6 0 7 4 q0 3 -4 3 h-18 z" className="guy-shoe guy-far" />
                     </g>
                   </g>
-                  {/* backpack */}
+                  {/* dark backpack, as in the original photograph */}
                   <g data-limb="pack">
-                    <rect x="27" y="42" width="27" height="44" rx="11" className="guy-pack" />
-                    <rect x="27" y="42" width="27" height="15" rx="7" className="guy-pack-flap" />
-                    <rect x="34" y="66" width="13" height="12" rx="4" className="guy-pack-pocket" />
-                    <path d="M40 42 q1 -7 7 -7" fill="none" className="guy-pack-strap" />
+                    <path
+                      d="M48 42 q-13 1 -15 14 l-1 18 q0 12 11 12 h7 q6 0 6 -8 V50 q0 -8 -8 -8z"
+                      className="guy-pack"
+                    />
+                    <path d="M33 59 q11 4 23 1" fill="none" className="guy-pack-seam" />
+                    <path d="M40 43 q1 -6 6 -6" fill="none" className="guy-pack-strap" />
+                    <path d="M34 50 q-2 17 1 32" fill="none" className="guy-rim guy-rim-soft" />
                   </g>
-                  {/* torso */}
+                  {/* slim torso in a light, backlit shirt */}
                   <path
-                    d="M52 40 q10 -5 20 0 l3 34 q0 8 -8 8 h-13 q-8 0 -8 -8 z"
+                    d="M51 40 q10 -5 19 -1 l4 35 q0 7 -8 7 h-8 q-7 0 -7 -7 z"
                     className="guy-shirt"
                   />
-                  <path d="M46 74 h29 v9 h-29 z" className="guy-belt" />
-                  <path d="M54 42 q8 6 16 0 l-2 7 q-6 4 -12 0 z" className="guy-collar" />
-                  <path d="M50 44 q-4 16 2 30" fill="none" className="guy-pack-strap" />
-                  {/* head */}
-                  <rect x="58" y="30" width="9" height="12" rx="4" className="guy-skin" />
-                  <circle cx="63" cy="21" r="13" className="guy-skin" />
+                  <path d="M73 44 l2 30" fill="none" className="guy-rim" />
+                  <path d="M51 76 h23 v5 h-23 z" className="guy-belt" />
+                  <path d="M55 40 q7 5 14 0 l-2 6 q-5 3 -10 0 z" className="guy-collar" />
+                  <path d="M52 43 q-3 15 1 30" fill="none" className="guy-pack-strap" />
+                  {/* head in warm silhouette: short dark hair, profile nose */}
+                  <rect x="59" y="30" width="7" height="11" rx="3" className="guy-skin" />
+                  <ellipse cx="64" cy="22" rx="10.5" ry="11.5" className="guy-skin" />
+                  <path d="M73 22 l4 3 q-2 2 -4 2 z" className="guy-skin" />
                   <path
-                    d="M50 20 q-1 -13 13 -13 q13 0 13 11 q0 3 -3 2 q-1 -6 -8 -7 q-9 -1 -12 6 q-2 4 -3 1z"
+                    d="M55 23 q-2 -13 9 -14 q11 -1 11 9 q0 3 -3 2 q-4 -6 -11 -5 q-5 1 -6 8z"
                     className="guy-hair"
                   />
-                  <circle cx="57" cy="22" r="3" className="guy-skin" />
-                  <path d="M75 21 q4 2 1 5" fill="none" className="guy-nose" />
-                  <circle cx="69" cy="20" r="1.7" className="guy-eye" />
-                  <path d="M66 15 q4 -2 7 0" fill="none" className="guy-brow" />
-                  <path d="M68 29 q3 2 6 0" fill="none" className="guy-mouth" />
+                  <circle cx="60" cy="23" r="2.2" className="guy-skin" />
+                  <path d="M74 14 q3 6 1 11" fill="none" className="guy-rim" />
                   {/* near leg */}
                   <g data-limb="legNear">
                     <path d="M60 84 L60 116" className="guy-thigh" />
+                    <path d="M64 88 L64 112" className="guy-rim guy-rim-soft" fill="none" />
                     <g data-limb="shinNear">
                       <path d="M60 114 L60 144" className="guy-shin" />
-                      <path d="M54 144 h18 q7 0 7 5 q0 3 -4 3 h-21 z" className="guy-shoe" />
-                      <path d="M54 149 h25" className="guy-shoe-sole" />
+                      <path d="M64 118 L64 141" className="guy-rim guy-rim-soft" fill="none" />
+                      <path d="M55 144 h16 q7 0 8 4 q0 3 -4 3 h-20 z" className="guy-shoe" />
+                      <path d="M55 150 h23" className="guy-shoe-sole" />
                     </g>
                   </g>
                   {/* near arm */}
                   <g data-limb="armNear">
-                    <path d="M63 46 L63 62" className="guy-sleeve" />
+                    <path d="M63 46 L63 61" className="guy-sleeve" />
                     <g data-limb="foreNear">
-                      <path d="M63 60 L64 84" className="guy-skin-line" />
-                      <circle cx="64" cy="87" r="4.6" className="guy-skin" />
+                      <path d="M63 59 L64 83" className="guy-skin-line" />
+                      <path d="M66 63 L67 80" className="guy-rim guy-rim-soft" fill="none" />
+                      <circle cx="64" cy="86" r="3.4" className="guy-skin" />
                     </g>
                   </g>
                 </g>

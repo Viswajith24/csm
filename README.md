@@ -184,3 +184,8 @@ off-screen. Reduced-motion users get a static scene with all three stage
 texts. The 3D models below the hero (`components/Model3D.tsx`) and the
 investor-narrative sections are unchanged; `components/Bridge3D.tsx` has
 been removed.
+
+The walker himself also matches the man in the original photograph: a
+slim, backlit side-profile figure at the photo's own scale — short dark
+hair, light shirt, dark trousers and dark backpack with subtle golden
+rim light — rather than a large colourful illustration.
