@@ -191,3 +191,17 @@ hair, light shirt, dark trousers and dark backpack with subtle golden
 rim light — rather than a large colourful illustration.
 
 - Bridge walker redrawn as a faithful silhouette of the original photograph man (small adult head, slim light shirt, dark trousers/backpack, warm backlit rim light, photo scale), replacing the earlier illustrated figure.
+
+## Update: glass-veil header and calmer hero copy
+
+The header is now a frosted-glass veil floating over the hero
+photograph — the image continues behind it, softened by blur and a
+warm tint — instead of a solid white bar; the veil deepens slightly
+on scroll so the nav stays readable over later sections, and the
+mobile menu is a matching glass panel. The hero copy block was
+re-gridded with more breathing room (shared left edge for eyebrow,
+headline, lede and buttons; buttons equal-height on one baseline
+with glass secondary), a soft dawn halo, staggered entrance, an
+animated underline on "speak louder" and gentle button hover
+effects. The bridge walk, travelling card and investor sections are
+unchanged.
