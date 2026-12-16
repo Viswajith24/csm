@@ -3,65 +3,45 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  BadgeCheck,
   BriefcaseBusiness,
+  Check,
+  ClipboardList,
+  Download,
+  Eye,
   GraduationCap,
-  Users,
+  LayoutDashboard,
+  Scale,
+  SearchCheck,
+  ShieldCheck,
+  UserRoundCheck,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
-import Bridge3D from '@/components/Bridge3D';
-import Model3D, { type ModelVariant } from '@/components/Model3D';
+import Bridge2D from '@/components/Bridge2D';
+import Model3D from '@/components/Model3D';
+import {
+  AudienceTabs,
+  ChapterProgress,
+  PassportCard,
+  SignalsViz,
+  SolutionStepper,
+} from '@/components/InvestorInteractive';
 
-const proof: Array<[string, string, string]> = [
-  ['42.6%', 'of Indian graduates applying for jobs rated employable', 'Mercer 2025'],
-  ['9% vs 68%', 'corporate vs student view of Day‑1 readiness', 'HirePro 2026'],
-  ['~75%', 'of surveyed HEIs reported not industry-ready', 'TeamLease EdTech 2026'],
-  ['21%', 'of corporates fully moved away from CGPA influence', 'HirePro 2026'],
-];
-
-const solutionSteps: Array<{
-  step: string;
-  title: string;
-  body: string;
-  tags: string;
-  model: ModelVariant;
-}> = [
-  {
-    step: '01 / Build foundations',
-    title: 'Learn',
-    body: 'Explore structured, role-oriented learning that helps candidates build relevant knowledge and understand the expectations of a chosen career path.',
-    tags: 'Knowledge · Direction · Foundations',
-    model: 'book',
-  },
-  {
-    step: '02 / Apply knowledge',
-    title: 'Practise',
-    body: 'Work through practical assignments and role-related assessments that move learning beyond passive completion into applied problem-solving.',
-    tags: 'Tasks · Practice · Feedback',
-    model: 'target',
-  },
-  {
-    step: '03 / Show capability',
-    title: 'Demonstrate',
-    body: 'Bring together assessment outcomes, projects and skill evidence to give candidates a clearer way to communicate capability beyond a list of resume claims.',
-    tags: 'Evidence · Context · Verification',
-    model: 'badge',
-  },
-  {
-    step: '04 / Move forward',
-    title: 'Connect',
-    body: 'Discover jobs and internships, apply with a richer profile and help recruiters consider skill evidence alongside experience and other relevant signals.',
-    tags: 'Discovery · Application · Opportunity',
-    model: 'nodes',
-  },
-];
-
+/**
+ * Investor narrative below the 2D bridge hero:
+ * the gap → why now (sourced signals) → solution → ecosystem → who it
+ * serves → trust moat → Career Passport vision → business model →
+ * roadmap → sunset finale. All copy, stats and caveats are the site's
+ * real content; nothing here claims traction that does not exist yet.
+ */
 export default function Home() {
   return (
     <main id="top">
       <SiteHeader />
-      <Bridge3D />
+      <ChapterProgress />
+      <Bridge2D />
 
-      {/* 02 — The message behind the journey */}
+      {/* Message band + marquee */}
       <section className="section message-section">
         <div className="container message-layout reveal">
           <p className="eyebrow eyebrow-dark">
@@ -75,30 +55,25 @@ export default function Home() {
             CareerStarts connects learning, practice, proof and opportunity in one
             journey — so capability can be seen, not just claimed.
           </p>
-          <ol className="message-path" aria-label="The CareerStarts path">
-            <li>Learn</li>
-            <li aria-hidden="true">
-              <ArrowRight size={16} />
-            </li>
-            <li>Practise</li>
-            <li aria-hidden="true">
-              <ArrowRight size={16} />
-            </li>
-            <li>Demonstrate</li>
-            <li aria-hidden="true">
-              <ArrowRight size={16} />
-            </li>
-            <li>Connect</li>
-          </ol>
+        </div>
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <span className="marquee-sequence" key={copy}>
+                Learn <i>✦</i> Practise <i>✦</i> Demonstrate <i>✦</i> Connect <i>✦</i>{' '}
+                Capability over claims <i>✦</i> Evidence over assertions <i>✦</i>
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 03 — The problem */}
-      <section className="section" id="why">
+      {/* 02 — The gap */}
+      <section className="section problem-section" id="why">
         <div className="container">
           <div className="section-head reveal">
             <p className="eyebrow eyebrow-dark">
-              <span aria-hidden="true" /> 03 / The problem
+              <span aria-hidden="true" /> 02 / The gap
             </p>
             <h2>
               The career journey is <em>disconnected.</em>
@@ -109,12 +84,38 @@ export default function Home() {
               colleges work with separate workflows and incomplete information.
             </p>
           </div>
-          <p className="problem-chain reveal" aria-label="Learning, practice, proof, hiring and follow-up are disconnected">
-            Learning <b aria-hidden="true">×</b> Practice <b aria-hidden="true">×</b> Proof{' '}
-            <b aria-hidden="true">×</b> Hiring <b aria-hidden="true">×</b> Follow-up
-          </p>
+
+          <div
+            className="broken-chain reveal"
+            role="img"
+            aria-label="Learning, practice, proof, hiring and follow-up sit in disconnected systems; CareerStarts connects them into one journey"
+          >
+            {['Learning', 'Practice', 'Proof', 'Hiring', 'Follow-up'].map((node, i) => (
+              <span className="chain-item" key={node}>
+                <span className="chain-node">{node}</span>
+                {i < 4 && (
+                  <span className="chain-link" aria-hidden="true">
+                    <span className="chain-link-line" />
+                    <span className="chain-link-x">×</span>
+                    <span className="chain-link-check">
+                      <Check size={13} />
+                    </span>
+                  </span>
+                )}
+              </span>
+            ))}
+            <p className="chain-caption">
+              Five disconnected systems today — <strong>one connected journey</strong> is
+              the opportunity.
+            </p>
+          </div>
+
           <div className="card-grid card-grid-3">
-            <article className="card reveal">
+            <article className="card problem-card reveal">
+              <span className="problem-ghost" aria-hidden="true">A</span>
+              <span className="problem-icon">
+                <GraduationCap size={24} aria-hidden="true" />
+              </span>
               <p className="card-kicker">01 / Readiness</p>
               <h3>
                 Learning is a start. <em>Not the finish line.</em>
@@ -124,7 +125,11 @@ export default function Home() {
                 industry exposure help turn knowledge into workplace contribution.
               </p>
             </article>
-            <article className="card reveal">
+            <article className="card problem-card reveal">
+              <span className="problem-ghost" aria-hidden="true">B</span>
+              <span className="problem-icon">
+                <Eye size={24} aria-hidden="true" />
+              </span>
               <p className="card-kicker">02 / Visibility</p>
               <h3>
                 Capability can be <em>hard to recognise.</em>
@@ -134,7 +139,11 @@ export default function Home() {
                 ability can be difficult to compare across backgrounds.
               </p>
             </article>
-            <article className="card reveal">
+            <article className="card problem-card reveal">
+              <span className="problem-ghost" aria-hidden="true">C</span>
+              <span className="problem-icon">
+                <Scale size={24} aria-hidden="true" />
+              </span>
               <p className="card-kicker">03 / Trust</p>
               <h3>
                 Assessment needs <em>fair verification.</em>
@@ -148,8 +157,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 03 — Why now: the signals */}
+      <section className="section section-signals" id="signals">
+        <div className="container">
+          <div className="section-head reveal">
+            <p className="eyebrow">
+              <span aria-hidden="true" /> 03 / Why now — the signals
+            </p>
+            <h2>
+              The gap is <em>measurable.</em>
+            </h2>
+            <p>
+              Different studies, samples and definitions. Together, they highlight
+              why readiness and evaluation deserve a closer look — and why the
+              moment to connect them is now.
+            </p>
+          </div>
+          <SignalsViz />
+          <p className="caveat caveat-dark reveal">
+            Source context: Mercer 2025 employability index; HirePro 2026 survey;
+            TeamLease EdTech 2026 study. These studies use different samples and
+            definitions and should not be read as directly comparable measures.
+          </p>
+        </div>
+      </section>
+
       {/* 04 — The solution */}
-      <section className="section section-dark" id="solution">
+      <section className="section section-dark section-solution" id="solution">
         <div className="container">
           <div className="solution-intro">
             <div className="section-head reveal">
@@ -183,17 +217,11 @@ export default function Home() {
               <figcaption>From potential to possibility</figcaption>
             </figure>
           </div>
-          <div className="card-grid card-grid-4 solution-steps">
-            {solutionSteps.map((step) => (
-              <article className="card card-dark reveal" key={step.title}>
-                <Model3D variant={step.model} className="model-3d-step" />
-                <p className="card-kicker">{step.step}</p>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                <p className="card-tags">{step.tags}</p>
-              </article>
-            ))}
+
+          <div className="reveal">
+            <SolutionStepper />
           </div>
+
           <p className="section-foot reveal">
             <span>Learning → Capability → Evidence → Opportunity</span>
             <span>One connected career journey</span>
@@ -201,45 +229,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 — The signals */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head reveal">
-            <p className="eyebrow eyebrow-dark">
-              <span aria-hidden="true" /> 05 / The signals
-            </p>
-            <h2>
-              The gap is <em>measurable.</em>
-            </h2>
-            <p>
-              Different studies, samples and definitions. Together, they highlight
-              why readiness and evaluation deserve a closer look.
-            </p>
-          </div>
-          <div className="stats-grid">
-            {proof.map(([value, label, source], i) => (
-              <article className="stat reveal" key={source + value}>
-                <p className="stat-index">0{i + 1}</p>
-                <p className="stat-value">{value}</p>
-                <p className="stat-label">{label}</p>
-                <p className="stat-source">{source}</p>
-              </article>
-            ))}
-          </div>
-          <p className="caveat reveal">
-            Source context: Mercer 2025 employability index; HirePro 2026 survey;
-            TeamLease EdTech 2026 study. These studies use different samples and
-            definitions and should not be read as directly comparable measures.
-          </p>
-        </div>
-      </section>
-
-      {/* 06 — The ecosystem */}
+      {/* 05 — The ecosystem */}
       <section className="section section-tint" id="ecosystem">
         <div className="container">
           <div className="section-head reveal">
             <p className="eyebrow eyebrow-dark">
-              <span aria-hidden="true" /> 06 / The CareerStarts ecosystem
+              <span aria-hidden="true" /> 05 / The CareerStarts ecosystem
             </p>
             <h2>
               From learning to <em>opportunity.</em>
@@ -248,10 +243,18 @@ export default function Home() {
               CareerStarts is an integrated career-tech ecosystem connecting
               students, recruiters and colleges across learning, practical skill
               development, talent evaluation, opportunities and career progression.
+              Three products, one shared evidence layer.
             </p>
           </div>
-          <div className="card-grid card-grid-3">
-            <article className="card reveal">
+
+          <div className="card-grid card-grid-3 ecosystem-grid">
+            <article className="card product-card product-practice reveal">
+              <div className="product-head">
+                <span className="product-icon">
+                  <ClipboardList size={22} aria-hidden="true" />
+                </span>
+                <span className="status-badge">In development · Internal testing</span>
+              </div>
               <p className="card-kicker">01 / Build capability</p>
               <h3>
                 CareerStarts <em>Practice</em>
@@ -260,9 +263,28 @@ export default function Home() {
                 Role-oriented learning, practical assignments and assessments
                 designed to build capability and produce evidence of understanding.
               </p>
+              <div className="mini-ui" aria-hidden="true">
+                <p className="mini-ui-title">Practice task</p>
+                <span className="mini-check is-done">
+                  <Check size={13} /> Attempt the task
+                </span>
+                <span className="mini-check is-done">
+                  <Check size={13} /> Receive feedback
+                </span>
+                <span className="mini-check">
+                  <span className="mini-check-dot" /> Evidence saved to profile
+                </span>
+              </div>
               <p className="card-tags">Learn · Practise · Improve</p>
             </article>
-            <article className="card card-feature reveal">
+
+            <article className="card product-card product-jobs reveal">
+              <div className="product-head">
+                <span className="product-icon">
+                  <BriefcaseBusiness size={22} aria-hidden="true" />
+                </span>
+                <span className="status-badge">In development · Internal testing</span>
+              </div>
               <p className="card-kicker">02 / Connect to opportunity</p>
               <h3>
                 CareerStarts <em>Jobs</em>
@@ -272,9 +294,28 @@ export default function Home() {
                 recruiter workflows, with skill evidence as an additional
                 evaluation signal.
               </p>
+              <div className="mini-ui" aria-hidden="true">
+                <p className="mini-ui-title">Opportunity match</p>
+                <div className="mini-chips">
+                  <span>Demonstrated skill</span>
+                  <span>Project evidence</span>
+                  <span>Verified context</span>
+                </div>
+                <span className="mini-match-bar">
+                  <span />
+                </span>
+                <p className="mini-ui-note">Matched on evidence, not keywords alone</p>
+              </div>
               <p className="card-tags">Discover · Demonstrate · Connect</p>
             </article>
-            <article className="card reveal">
+
+            <article className="card product-card product-college reveal">
+              <div className="product-head">
+                <span className="product-icon">
+                  <LayoutDashboard size={22} aria-hidden="true" />
+                </span>
+                <span className="status-badge status-badge-direction">Product direction</span>
+              </div>
               <p className="card-kicker">03 / Support the institution</p>
               <h3>
                 College <em>Command Centre</em>
@@ -283,132 +324,136 @@ export default function Home() {
                 Institutional tools for student development, placement coordination,
                 recruiter engagement, follow-up and outcome visibility.
               </p>
+              <div className="mini-ui" aria-hidden="true">
+                <p className="mini-ui-title">Cohort progress</p>
+                <svg className="mini-spark" viewBox="0 0 220 56" preserveAspectRatio="none">
+                  <path
+                    className="mini-spark-area"
+                    d="M0 48 L36 42 L72 44 L108 30 L144 32 L180 18 L220 10 L220 56 L0 56 Z"
+                  />
+                  <path
+                    className="mini-spark-line"
+                    d="M0 48 L36 42 L72 44 L108 30 L144 32 L180 18 L220 10"
+                  />
+                </svg>
+                <p className="mini-ui-note">Development → placement, visible end to end</p>
+              </div>
               <p className="card-tags">Support · Coordinate · Track</p>
             </article>
           </div>
+
           <p className="caveat reveal">
             Product note: Jobs and Practice are under development / internal
             testing. The ecosystem describes the product direction, not a claim
-            that every layer is currently live.
+            that every layer is currently live. Interface sketches are illustrative.
           </p>
         </div>
       </section>
 
-      {/* 07 — Audiences */}
+      {/* 06 — Who it serves */}
       <section className="section" id="audiences">
         <div className="container">
           <div className="section-head reveal">
             <p className="eyebrow eyebrow-dark">
-              <span aria-hidden="true" /> 07 / Built for the people in the journey
+              <span aria-hidden="true" /> 06 / Built for the people in the journey
             </p>
             <h2>
               Three sides. <em>One shared goal.</em>
             </h2>
-          </div>
-          <div className="card-grid card-grid-3">
-            <article className="card audience-card reveal">
-              <GraduationCap size={28} aria-hidden="true" />
-              <p className="card-kicker">For candidates</p>
-              <h3>
-                Your skills deserve to be <em>seen.</em>
-              </h3>
-              <p>
-                Build a professional profile, demonstrate what you know, collect
-                evidence of your work and discover opportunities that fit your
-                direction.
-              </p>
-            </article>
-            <article className="card audience-card reveal">
-              <BriefcaseBusiness size={28} aria-hidden="true" />
-              <p className="card-kicker">For recruiters</p>
-              <h3>
-                Look beyond the <em>resume.</em>
-              </h3>
-              <p>
-                Explore candidate profiles and skill evidence as additional signals
-                to support screening, evaluation and hiring decisions.
-              </p>
-            </article>
-            <article className="card audience-card reveal">
-              <Users size={28} aria-hidden="true" />
-              <p className="card-kicker">For colleges</p>
-              <h3>
-                Make progress <em>visible.</em>
-              </h3>
-              <p>
-                Support student development, coordinate placement activity and build
-                a clearer view of applications and outcomes.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* 08 — Trust layer */}
-      <section className="section section-tint" id="trust-layer">
-        <div className="container trust-layout">
-          <div className="trust-visual reveal">
-            <Model3D variant="shield" className="model-3d-shield" />
-            <figure className="trust-photo">
-              <Image
-                src="/assets/fair-verification-visual.webp"
-                alt="A fair assessment checklist reviewed through a clear glass prism, representing transparent verification"
-                fill
-                sizes="(max-width: 900px) 100vw, 38vw"
-              />
-            </figure>
-            <p className="trust-visual-label">
-              Fair verification
-              <span>Human-centred · Evidence-led</span>
-            </p>
-          </div>
-          <div className="trust-copy reveal">
-            <p className="eyebrow eyebrow-dark">
-              <span aria-hidden="true" /> 08 / The shared trust layer
-            </p>
-            <h2>
-              Trust is built into <em>the process.</em>
-            </h2>
             <p>
-              CareerStarts Integrity Engine is designed to make assessments more
-              trustworthy without treating candidates like suspects. It brings
-              together multiple proportionate signals so that genuine capability
-              can be recognised and unusual patterns can be reviewed in context.
+              A marketplace only works when every side wins. CareerStarts is
+              designed so candidates, recruiters and colleges each get something
+              they cannot get from disconnected tools.
             </p>
-            <h3>How the approach works</h3>
-            <ul className="trust-points">
-              <li>
-                <strong>Role-relevant tasks:</strong> assess applied understanding,
-                not just memorised answers.
-              </li>
-              <li>
-                <strong>Similarity and anomaly signals:</strong> surface patterns
-                that may need a closer look, without making automatic accusations.
-              </li>
-              <li>
-                <strong>Follow-up verification:</strong> give candidates a fair
-                chance to explain their reasoning or demonstrate understanding
-                again.
-              </li>
-              <li>
-                <strong>Auditable evidence and human review:</strong> keep
-                decisions explainable, proportionate and reviewable.
-              </li>
-            </ul>
-            <p className="trust-disclaimer">
-              Automated flags are not proof of misconduct. The goal is fair
-              verification, not invasive surveillance.
-            </p>
+          </div>
+          <div className="reveal">
+            <AudienceTabs />
           </div>
         </div>
       </section>
 
-      {/* 09 — Career Passport vision */}
-      <section className="section section-dark">
+      {/* 07 — Trust moat */}
+      <section className="section section-trust" id="trust-layer">
+        <div className="container">
+          <div className="trust-layout">
+            <div className="trust-visual reveal">
+              <span className="trust-ring" aria-hidden="true" />
+              <Model3D variant="shield" className="model-3d-shield" />
+              <figure className="trust-photo">
+                <Image
+                  src="/assets/fair-verification-visual.webp"
+                  alt="A fair assessment checklist reviewed through a clear glass prism, representing transparent verification"
+                  fill
+                  sizes="(max-width: 900px) 100vw, 38vw"
+                />
+              </figure>
+              <p className="trust-visual-label">
+                Fair verification
+                <span>Human-centred · Evidence-led</span>
+              </p>
+            </div>
+            <div className="trust-copy reveal">
+              <p className="eyebrow">
+                <span aria-hidden="true" /> 07 / The shared trust layer — our moat
+              </p>
+              <h2>
+                Trust is built into <em>the process.</em>
+              </h2>
+              <p>
+                CareerStarts Integrity Engine is designed to make assessments more
+                trustworthy without treating candidates like suspects. It brings
+                together multiple proportionate signals so that genuine capability
+                can be recognised and unusual patterns can be reviewed in context.
+                Evidence only compounds in value if people trust how it was earned.
+              </p>
+            </div>
+          </div>
+
+          <ol className="trust-flow reveal" aria-label="How the Integrity Engine approach works">
+            <li>
+              <span className="trust-flow-icon">
+                <ClipboardList size={20} aria-hidden="true" />
+              </span>
+              <strong>Role-relevant tasks</strong>
+              <p>Assess applied understanding, not just memorised answers.</p>
+            </li>
+            <li>
+              <span className="trust-flow-icon">
+                <SearchCheck size={20} aria-hidden="true" />
+              </span>
+              <strong>Similarity &amp; anomaly signals</strong>
+              <p>Surface patterns that may need a closer look, without automatic accusations.</p>
+            </li>
+            <li>
+              <span className="trust-flow-icon">
+                <UserRoundCheck size={20} aria-hidden="true" />
+              </span>
+              <strong>Follow-up verification</strong>
+              <p>Give candidates a fair chance to explain their reasoning or demonstrate again.</p>
+            </li>
+            <li>
+              <span className="trust-flow-icon">
+                <ShieldCheck size={20} aria-hidden="true" />
+              </span>
+              <strong>Auditable evidence, human review</strong>
+              <p>Keep decisions explainable, proportionate and reviewable.</p>
+            </li>
+          </ol>
+
+          <p className="trust-disclaimer reveal">
+            <BadgeCheck size={20} aria-hidden="true" />
+            Automated flags are not proof of misconduct. The goal is fair
+            verification, not invasive surveillance.
+          </p>
+        </div>
+      </section>
+
+      {/* 08 — Career Passport vision */}
+      <section className="section section-dark section-passport" id="passport">
         <div className="container passport-layout">
           <div className="section-head reveal">
             <p className="eyebrow">
-              <span aria-hidden="true" /> 09 / The long-term vision — Career Passport
+              <span aria-hidden="true" /> 08 / The long-term vision — Career Passport
             </p>
             <h2>
               A career that <em>grows with you.</em>
@@ -418,93 +463,149 @@ export default function Home() {
               professional identity bringing together learning, skills, projects,
               assessments, achievements, credentials and work experience.
             </p>
+            <p>
+              Every task practised, every project demonstrated and every role
+              earned makes the passport richer — and the platform harder to leave.
+              That compounding evidence is the long-term asset.
+            </p>
             <ul className="tag-list" aria-label="Career Passport contents">
               <li>Skills</li>
               <li>Projects</li>
               <li>Learning</li>
               <li>Experience</li>
             </ul>
-            <p className="passport-note">Portable · User-controlled · Evolving</p>
           </div>
-          <div className="passport-visual reveal">
-            <Model3D variant="passport" className="model-3d-passport" />
-            <p>
-              Your work. <em>Your proof.</em>
-            </p>
+          <div className="reveal">
+            <PassportCard />
           </div>
         </div>
       </section>
 
-      {/* 10 — Business model */}
-      <section className="section">
+      {/* 09 — Business model */}
+      <section className="section" id="model">
         <div className="container">
           <div className="section-head reveal">
             <p className="eyebrow eyebrow-dark">
-              <span aria-hidden="true" /> 10 / A proposed business model
+              <span aria-hidden="true" /> 09 / A proposed business model
             </p>
             <h2>
               Built to serve <em>three sides.</em>
             </h2>
+            <p>
+              Each side of the journey has a reason to pay for what the others
+              create: candidates build evidence, recruiters evaluate with context,
+              and colleges coordinate outcomes.
+            </p>
           </div>
+
           <div className="card-grid card-grid-3">
-            <article className="card reveal">
-              <p className="card-kicker">01</p>
+            <article className="card plan-card reveal">
+              <p className="card-kicker">01 / Who pays — students</p>
               <h3>Student plans</h3>
-              <p>
-                Subscriptions for enhanced career tools and capability-building
-                experiences.
+              <p>Subscriptions for enhanced career tools and capability-building experiences.</p>
+              <p className="plan-why">
+                <strong>Why they pay:</strong> a clearer path from learning to a
+                first opportunity, with proof they own.
               </p>
             </article>
-            <article className="card reveal">
-              <p className="card-kicker">02</p>
+            <article className="card plan-card plan-card-feature reveal">
+              <p className="card-kicker">02 / Who pays — employers</p>
               <h3>Recruiter plans</h3>
-              <p>
-                Hiring and evaluation workflows for employers seeking useful
-                candidate signals.
+              <p>Hiring and evaluation workflows for employers seeking useful candidate signals.</p>
+              <p className="plan-why">
+                <strong>Why they pay:</strong> screening grounded in demonstrated
+                skill, not resume keywords alone.
               </p>
             </article>
-            <article className="card reveal">
-              <p className="card-kicker">03</p>
+            <article className="card plan-card reveal">
+              <p className="card-kicker">03 / Who pays — institutions</p>
               <h3>Institutional plans</h3>
-              <p>
-                College-level student development and placement management
-                capabilities.
+              <p>College-level student development and placement management capabilities.</p>
+              <p className="plan-why">
+                <strong>Why they pay:</strong> visible student progress and
+                coordinated placement activity.
               </p>
             </article>
           </div>
-          <p className="caveat reveal">
-            Pricing, unit economics, willingness to pay and repeat usage remain
-            under validation.
-          </p>
+
+          <div className="validation-panel reveal">
+            <div>
+              <h3>What we are validating — not assuming</h3>
+              <p>
+                Pricing, unit economics, willingness to pay and repeat usage
+                remain under validation. We would rather test these honestly at
+                small scale than present invented numbers.
+              </p>
+            </div>
+            <ul>
+              <li>Pricing</li>
+              <li>Unit economics</li>
+              <li>Willingness to pay</li>
+              <li>Repeat usage</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* 11 — Where we are */}
-      <section className="section section-tint">
-        <div className="container stage-layout reveal">
-          <p className="eyebrow eyebrow-dark">
-            <span aria-hidden="true" /> 11 / Where we are — early stage, building
-          </p>
-          <h2>
-            An ambitious direction. <em>Built step by step.</em>
-          </h2>
-          <p>
-            CareerStarts is at an early product stage. Jobs and Practice are under
-            development / internal testing. The next milestones are to validate
-            repeat usage, willingness to pay, recruiter value and institutional
-            workflows.
-          </p>
-          <ul className="tag-list tag-list-light" aria-label="Current validation focus">
-            <li>Product validation</li>
-            <li>Repeat usage</li>
-            <li>Willingness to pay</li>
-            <li>Trust &amp; evidence</li>
-          </ul>
+      {/* 10 — Where we are / roadmap */}
+      <section className="section section-tint" id="roadmap">
+        <div className="container">
+          <div className="section-head reveal">
+            <p className="eyebrow eyebrow-dark">
+              <span aria-hidden="true" /> 10 / Where we are — early stage, building
+            </p>
+            <h2>
+              An ambitious direction. <em>Built step by step.</em>
+            </h2>
+            <p>
+              CareerStarts is at an early product stage. Jobs and Practice are
+              under development / internal testing. The next milestones are to
+              validate repeat usage, willingness to pay, recruiter value and
+              institutional workflows.
+            </p>
+          </div>
+
+          <ol className="roadmap reveal" aria-label="Validation roadmap">
+            <li className="roadmap-step is-current">
+              <span className="roadmap-node" aria-hidden="true" />
+              <p className="roadmap-when">Now</p>
+              <h3>Product validation</h3>
+              <p>Jobs and Practice in development and internal testing; learning from real use.</p>
+            </li>
+            <li className="roadmap-step">
+              <span className="roadmap-node" aria-hidden="true" />
+              <p className="roadmap-when">Next</p>
+              <h3>Repeat usage</h3>
+              <p>Do candidates return to practise, demonstrate and build evidence over time?</p>
+            </li>
+            <li className="roadmap-step">
+              <span className="roadmap-node" aria-hidden="true" />
+              <p className="roadmap-when">Then</p>
+              <h3>Willingness to pay</h3>
+              <p>Testing pricing with students, recruiters and institutions — honestly, at small scale.</p>
+            </li>
+            <li className="roadmap-step">
+              <span className="roadmap-node" aria-hidden="true" />
+              <p className="roadmap-when">Throughout</p>
+              <h3>Trust &amp; evidence</h3>
+              <p>Fair verification and auditable evidence as the foundation everything else stands on.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
       {/* Finale + footer */}
-      <section className="final-section">
+      <section className="final-section" id="finale">
+        <div className="final-sun" aria-hidden="true" />
+        <svg className="final-bridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 190 Q720 40 1440 190" fill="none" strokeWidth="5" className="final-bridge-deck" />
+          <path d="M0 205 Q720 70 1440 205" fill="none" strokeWidth="3" className="final-bridge-arch" />
+          {Array.from({ length: 17 }).map((_, i) => {
+            const x = 60 + i * 82.5;
+            const y = 190 - Math.sin((x / 1440) * Math.PI) * 108;
+            return <line key={i} x1={x} y1={y} x2={x} y2={y + 34} strokeWidth="3" className="final-bridge-post" />;
+          })}
+        </svg>
         <div className="container final-layout reveal">
           <p className="eyebrow">
             <span aria-hidden="true" /> CareerStarts — Learn. Practise. Grow.
@@ -514,16 +615,28 @@ export default function Home() {
           </h2>
           <p>
             Connect what people learn with what they can demonstrate, and where
-            they can go next.
+            they can go next. The bridge is being built — come and see where it
+            leads.
           </p>
           <div className="final-actions">
-            <a className="button button-primary" href="#ecosystem">
+            <a
+              className="button button-primary"
+              href="/assets/CareerStarts-Investor-Brief.pdf"
+              download
+            >
+              <Download size={16} aria-hidden="true" /> Download the investor brief
+            </a>
+            <a className="button button-ghost-light" href="#ecosystem">
               Start a conversation <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a className="button button-ghost-light" href="#journey">
               Walk the bridge again <ArrowUp size={15} aria-hidden="true" />
             </a>
           </div>
+          <p className="final-note">
+            Early stage, building in the open: product validation, repeat usage,
+            willingness to pay, trust &amp; evidence. <ArrowRight size={14} aria-hidden="true" />
+          </p>
         </div>
         <footer className="site-footer">
           <div className="container footer-layout">
@@ -537,10 +650,14 @@ export default function Home() {
             </a>
             <nav className="footer-nav" aria-label="Footer navigation">
               <a href="#why">The gap</a>
+              <a href="#signals">Why now</a>
               <a href="#solution">Our solution</a>
               <a href="#ecosystem">Ecosystem</a>
               <a href="#audiences">For you</a>
               <a href="#trust-layer">Trust</a>
+              <a href="/assets/CareerStarts-Investor-Brief.pdf" download>
+                Investor brief
+              </a>
             </nav>
             <p>CareerStarts · A connected career journey</p>
             <a className="footer-top" href="#top">
