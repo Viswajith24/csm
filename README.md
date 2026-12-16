@@ -271,3 +271,20 @@ final segment stays dangling from the crane, and a portion of the
 deck/railing remains broken at the end of the page. All stats,
 sources and caveats are unchanged. Reduced motion skips the
 transition/runway and shows the bridge statically part-rebuilt.
+
+## Update: calculator transition is now a fast 2-second sequence
+
+The calculator transition into "The gap is measurable" is no longer
+scroll-scrubbed across a runway. As soon as the section starts
+entering the viewport from the disconnected page above, the
+calculator pops up over the blurred screen and starts calculating
+automatically; over ~2 seconds it cycles faster and faster through
+the sourced figures, visibly overloading (flashing keys, flickering
+display, intensifying shake and heat glow), then bursts and reveals
+the statistics page already underneath — no extra scrolling needed
+and scroll is never trapped. Scrolling back up above the section
+re-arms it so the next entry replays; anchor jumps ("Why now") and
+entry from below skip straight to the revealed page. The
+reconstructing-bridge background is unchanged: scroll-driven,
+capping at ~82% with the final segment still dangling. Reduced
+motion still skips the transition entirely.

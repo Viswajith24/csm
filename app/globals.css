@@ -1542,11 +1542,13 @@ p {
 }
 
 /* Why now: calculator burst transition + reconstructing bridge.
-   A sticky blurred veil and calculator play across a scroll runway
-   at the top of the section, burst, and reveal the statistics.
-   Behind the stats the broken bridge is slowly reconstructed
-   (scroll-driven in SignalsTransition) but never finished — the
-   final segment stays dangling from the crane. */
+   As the section enters from the disconnected page above, a fixed
+   blurred veil and calculator play a fast ~2s time-based overload
+   sequence (no scroll runway, scroll never trapped), burst, and
+   reveal the statistics already underneath. Behind the stats the
+   broken bridge is slowly reconstructed (scroll-driven in
+   SignalsTransition) but never finished — the final segment stays
+   dangling from the crane. */
 .section-signals {
   isolation: isolate;
 }
@@ -1573,23 +1575,14 @@ p {
 }
 
 .calc-overlay {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  margin-bottom: -100svh;
-  z-index: 5;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   overflow: hidden;
   pointer-events: none;
   display: grid;
   place-items: center;
-}
-
-.calc-spacer {
-  height: 0;
-}
-
-.section-signals.is-armed .calc-spacer {
-  height: 155svh;
+  visibility: hidden;
 }
 
 /* Ghost statistics drifting behind the calculator; the veil's
@@ -1820,10 +1813,6 @@ p {
 }
 
 @media (max-width: 640px) {
-  .section-signals.is-armed .calc-spacer {
-    height: 140svh;
-  }
-
   .calculator {
     padding: 18px 18px 20px;
     border-radius: 26px;
@@ -3814,13 +3803,8 @@ p {
     transform: scaleX(1);
   }
 
-  /* No calculator transition/runway; bridge stays part-rebuilt. */
+  /* No calculator transition; bridge stays part-rebuilt. */
   .calc-overlay {
     display: none;
-  }
-
-  .section-signals.is-armed .calc-spacer,
-  .calc-spacer {
-    height: 0;
   }
 }
