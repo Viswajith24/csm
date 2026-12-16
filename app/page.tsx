@@ -19,6 +19,7 @@ import {
 import SiteHeader from '@/components/SiteHeader';
 import Bridge2D from '@/components/Bridge2D';
 import GapFallingBackground from '@/components/GapFallingBackground';
+import SignalsTransition from '@/components/SignalsTransition';
 import Model3D from '@/components/Model3D';
 import {
   AudienceTabs,
@@ -186,8 +187,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 03 — Why now: the signals */}
-      <section className="section section-signals" id="signals">
+      {/* 03 — Why now: the signals. Calculator burst transition first,
+          then the statistics over the slowly-reconstructing bridge. */}
+      <SignalsTransition>
         <div className="container">
           <div className="section-head reveal">
             <p className="eyebrow">
@@ -209,7 +211,7 @@ export default function Home() {
             definitions and should not be read as directly comparable measures.
           </p>
         </div>
-      </section>
+      </SignalsTransition>
 
       {/* 04 — The solution */}
       <section className="section section-dark section-solution" id="solution">
