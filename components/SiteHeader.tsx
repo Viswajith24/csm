@@ -39,12 +39,12 @@ export default function SiteHeader() {
           </a>
         ))}
         <a className="nav-mobile-cta" href="#finale" onClick={() => setOpen(false)}>
-          Let&apos;s connect <ArrowUpRight size={15} aria-hidden="true" />
+          Let&apos;s connect <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </nav>
       <div className="header-actions">
         <a className="header-cta" href="#finale">
-          Let&apos;s connect <ArrowUpRight size={15} aria-hidden="true" />
+          Let&apos;s connect <ArrowUpRight size={17} aria-hidden="true" />
         </a>
         <button
           className="menu-toggle"

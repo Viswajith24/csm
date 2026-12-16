@@ -25,7 +25,7 @@
   --sans: var(--font-inter), Arial, sans-serif;
   --radius: 22px;
   --shadow: 0 18px 45px rgba(9, 39, 29, 0.1);
-  --header-h: 80px;
+  --header-h: 92px;
 }
 
 * {
@@ -186,8 +186,8 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 0 clamp(20px, 3.5vw, 48px);
+  gap: 16px;
+  padding: 0 clamp(18px, 2.6vw, 40px);
   background: transparent;
   border-bottom: 1px solid transparent;
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -201,37 +201,33 @@ p {
 }
 
 .brand {
+  /* Plain logo only — no pill, border or button styling. A soft warm
+     halo on the artwork itself keeps it clear of the building/sky. */
   display: flex;
   align-items: center;
-  width: 184px;
   flex: none;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: var(--white);
-  border: 1.5px solid var(--deep);
-  box-shadow: 0 3px 0 var(--deep), 0 14px 30px rgba(74, 44, 12, 0.22);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  padding: 4px 2px;
+  transition: transform 0.18s ease;
 }
 
 .brand:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--deep), 0 18px 34px rgba(74, 44, 12, 0.26);
 }
 
 .brand img {
   width: auto;
-  max-width: 100%;
-  height: 46px;
-  margin-inline: auto;
+  height: 58px;
   object-fit: contain;
+  filter: drop-shadow(0 0 7px rgba(255, 248, 225, 0.95))
+    drop-shadow(0 2px 12px rgba(255, 240, 200, 0.85));
 }
 
 .nav {
   display: flex;
   align-items: center;
   gap: clamp(6px, 0.7vw, 10px);
-  font-size: 16.5px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 750;
   letter-spacing: -0.01em;
   color: var(--deep);
 }
@@ -239,9 +235,9 @@ p {
 .nav a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 10px 16px;
+  gap: 9px;
+  min-height: 55px;
+  padding: 13px 20px;
   border-radius: 999px;
   background: var(--white);
   border: 1.5px solid var(--deep);
@@ -255,8 +251,8 @@ p {
 /* Green dot marks every nav item as a tappable button. */
 .nav a::before {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex: none;
   border-radius: 50%;
   background: var(--bright);
@@ -304,14 +300,14 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 50px;
+  min-height: 57px;
   background: var(--deep);
   color: #fff;
-  padding: 12px 22px;
+  padding: 14px 27px;
   border-radius: 999px;
   border: 1.5px solid var(--deep);
-  font-size: 16.5px;
-  font-weight: 750;
+  font-size: 18px;
+  font-weight: 800;
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
@@ -342,8 +338,8 @@ p {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 56px;
+  height: 56px;
   background: var(--white);
   border: 1.5px solid var(--deep);
   border-radius: 999px;
@@ -369,24 +365,25 @@ p {
 
 /* Keep the bold button row uncrowded on smaller laptops. */
 @media (max-width: 1280px) {
-  .brand {
-    width: 178px;
-    padding: 8px 15px;
+  .brand img {
+    height: 50px;
   }
 
   .nav {
-    font-size: 15.5px;
+    font-size: 16.5px;
     gap: 6px;
   }
 
   .nav a {
-    padding: 9px 13px;
+    min-height: 50px;
+    padding: 11px 15px;
     gap: 7px;
   }
 
   .header-cta {
-    font-size: 15.5px;
-    padding: 11px 18px;
+    font-size: 16.5px;
+    min-height: 52px;
+    padding: 12px 20px;
   }
 }
 
@@ -473,6 +470,7 @@ p {
 
 .hero-copy .eyebrow {
   align-items: center;
+  font-size: 14.5px;
   color: var(--green);
   margin: 0 0 16px;
   letter-spacing: 0.18em;
@@ -486,10 +484,10 @@ p {
 }
 
 .hero-copy h1 {
-  font-size: clamp(38px, 4.15vw, 56px);
+  font-size: clamp(44px, 5vw, 68px);
   line-height: 1.12;
   letter-spacing: -0.022em;
-  max-width: 800px;
+  max-width: 860px;
   text-wrap: balance;
   text-shadow: 0 2px 26px rgba(253, 247, 230, 0.55);
   animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
@@ -511,8 +509,9 @@ p {
 
 .hero-lede {
   margin: 22px 0 0;
-  max-width: 560px;
-  font-size: clamp(16.5px, 1.5vw, 19px);
+  max-width: 620px;
+  font-size: clamp(18.5px, 1.7vw, 21.5px);
+  font-weight: 500;
   line-height: 1.72;
   color: #3c4f43;
   text-shadow: 0 1px 16px rgba(253, 247, 230, 0.85);
@@ -1132,28 +1131,45 @@ p {
   }
 }
 
-/* Message band + marquee */
+/* Message band + marquee.
+   The hero already shows the photograph's bottom edge, so re-using the
+   photo here only repeats it. Instead this is a designed continuation
+   of the same scene: the hero's dark greenery/river tones at the top
+   melt into dawn gold and warm paper, with a sun glow, fine grain and
+   a bridge-arch path carrying the Learn -> Connect checkpoints. */
 .message-section {
   position: relative;
-  padding: clamp(76px, 9vw, 124px) 0 0;
-  /* The hero photograph continues into this section — the lower
-     city / river / greenery of the same image — under a warm cream
-     veil that deepens downwards so the text stays crisp and the
-     scene fades cleanly into the marquee and the gap section. */
+  padding: clamp(96px, 10vw, 140px) 0 0;
   background:
+    radial-gradient(ellipse 52% 46% at 50% 30%, rgba(255, 214, 140, 0.55), transparent 70%),
+    radial-gradient(circle, rgba(16, 42, 32, 0.07) 1.1px, transparent 1.2px) 0 0 / 26px 26px,
     linear-gradient(
       180deg,
-      rgba(246, 242, 231, 0.34) 0%,
-      rgba(246, 242, 231, 0.68) 34%,
-      rgba(250, 246, 235, 0.88) 68%,
-      rgba(255, 253, 247, 0.96) 100%
-    ),
-    radial-gradient(ellipse 58% 52% at 50% 42%, rgba(255, 253, 247, 0.72), transparent 72%),
-    url('/assets/bridge-campus-to-work.png');
-  background-size: cover, cover, cover;
-  background-position: center, center, center 84%;
-  border-block: 1px solid var(--line);
+      #24382c 0%,
+      #4c5c3e 7%,
+      #9a8a58 15%,
+      #e8cf9e 26%,
+      #f7ecd2 42%,
+      var(--paper) 68%,
+      var(--white) 100%
+    );
   overflow: hidden;
+}
+
+.message-arch {
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  transform: translateX(-50%);
+  width: min(1150px, 112vw);
+  height: auto;
+  pointer-events: none;
+}
+
+.message-section .message-layout,
+.message-section .marquee {
+  position: relative;
+  z-index: 1;
 }
 
 .message-layout {
@@ -1161,7 +1177,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: clamp(48px, 6vw, 72px);
+  padding-bottom: clamp(240px, 25vw, 310px);
 }
 
 .message-layout .eyebrow {
@@ -1169,7 +1185,7 @@ p {
 }
 
 .message-layout h2 {
-  font-size: clamp(38px, 5.2vw, 64px);
+  font-size: clamp(42px, 5.6vw, 70px);
   line-height: 1.08;
   max-width: 880px;
   color: var(--deep);
@@ -1179,8 +1195,8 @@ p {
 .message-lede {
   margin: 24px 0 0;
   max-width: 730px;
-  font-size: clamp(17.5px, 1.6vw, 20px);
-  font-weight: 500;
+  font-size: clamp(18.5px, 1.8vw, 22px);
+  font-weight: 550;
   line-height: 1.75;
   color: #2c4034;
   text-shadow: 0 1px 16px rgba(255, 253, 247, 0.95);
@@ -1241,6 +1257,24 @@ p {
   z-index: 2;
 }
 
+.problem-section .section-head h2 {
+  font-size: clamp(40px, 4.9vw, 62px);
+  color: var(--deep);
+  text-shadow: 0 1px 0 rgba(246, 242, 231, 0.9), 0 0 26px rgba(246, 242, 231, 0.95);
+}
+
+.problem-section .section-head > p:not(.eyebrow) {
+  font-size: 18.5px;
+  font-weight: 550;
+  line-height: 1.7;
+  color: #2e4236;
+  text-shadow: 0 0 18px rgba(246, 242, 231, 0.95), 0 1px 0 rgba(246, 242, 231, 0.9);
+}
+
+.problem-section .eyebrow {
+  font-size: 14px;
+}
+
 /* Broken bridge + falling guy, low opacity behind the gap content.
    He keeps falling (scroll-driven transform in GapFallingBackground)
    as the user scrolls through the section. */
@@ -1249,7 +1283,7 @@ p {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.13;
+  opacity: 0.34;
 }
 
 .gap-falling-bg svg {
@@ -1259,16 +1293,16 @@ p {
 }
 
 .gap-bridge {
-  opacity: 0.72;
+  opacity: 0.88;
 }
 
 .gap-motion-lines {
-  opacity: 0.5;
+  opacity: 0.7;
 }
 
 @media (max-width: 640px) {
   .gap-falling-bg {
-    opacity: 0.12;
+    opacity: 0.3;
   }
 }
 
@@ -1280,7 +1314,7 @@ p {
   margin: 0 0 44px;
   padding: clamp(24px, 3.5vw, 36px);
   border-radius: calc(var(--radius) + 6px);
-  background: rgba(255, 253, 247, 0.94);
+  background: rgba(255, 253, 247, 0.98);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
 }
@@ -1367,8 +1401,9 @@ p {
 .chain-caption {
   flex-basis: 100%;
   margin: 14px 0 0;
-  font-size: 15.5px;
-  color: var(--muted);
+  font-size: 16.5px;
+  font-weight: 550;
+  color: #3c4f43;
 }
 
 .chain-caption strong {
@@ -1449,7 +1484,7 @@ p {
 
 .problem-card {
   padding-top: 38px;
-  background: rgba(255, 253, 247, 0.96);
+  background: rgba(255, 253, 247, 0.985);
 }
 
 .problem-ghost {
@@ -1463,6 +1498,16 @@ p {
   color: rgba(11, 141, 67, 0.09);
   line-height: 1;
   pointer-events: none;
+}
+
+.problem-card h3 {
+  font-size: 26px;
+}
+
+.problem-card p:not(.card-kicker) {
+  font-size: 16px;
+  font-weight: 500;
+  color: #3c4f43;
 }
 
 .problem-icon {
@@ -3140,7 +3185,7 @@ p {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .nav {
     display: none;
   }
@@ -3163,10 +3208,10 @@ p {
 
   .nav-open a {
     justify-content: flex-start;
-    min-height: 54px;
-    padding: 13px 18px;
+    min-height: 58px;
+    padding: 14px 19px;
     border-radius: 16px;
-    font-size: 17.5px;
+    font-size: 18.5px;
     font-weight: 750;
   }
 
@@ -3261,12 +3306,12 @@ p {
 
   .hero-copy .eyebrow {
     margin-bottom: 14px;
-    font-size: 11px;
+    font-size: 12.5px;
     letter-spacing: 0.15em;
   }
 
   .hero-copy h1 {
-    font-size: clamp(30px, 7.4vw, 38px);
+    font-size: clamp(35px, 8.8vw, 46px);
     line-height: 1.14;
     max-width: 520px;
   }
@@ -3393,9 +3438,8 @@ p {
     padding: 0 17px;
   }
 
-  .brand {
-    width: 152px;
-    padding: 7px 13px;
+  .brand img {
+    height: 46px;
   }
 
   .scroll-hint {

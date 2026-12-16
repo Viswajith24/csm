@@ -234,3 +234,20 @@ the marquee. The gap section gained a low-opacity background scene
 broken in the middle and the same guy falls through the break,
 continuing to fall (with a slow tumble) as the user scrolls through
 the section, reversing on scroll up; static under reduced motion.
+
+## Update: bigger header/hero type, plain logo, manifesto + gap backgrounds
+
+Header nav buttons and "Let's connect" are larger with bolder type
+(nav collapses to the menu earlier so it never crowds), and the hero
+headline/eyebrow/lede are larger. The logo badge/button look is
+removed — the plain logo sits over pale sky (the hero photo is zoomed
+slightly and shifted left so the university tower moves away from it)
+with only a soft warm halo on the artwork. The manifesto section no
+longer repeats the hero photograph (the hero already shows the
+photo's bottom edge, so re-using it looked like a separate image);
+it now continues the scene by design — hero greenery tones melting
+into dawn gold and warm paper, a sun glow, grain, and a bridge-arch
+path carrying Learn / Practise / Demonstrate / Connect checkpoints.
+The gap section's falling-guy / broken-bridge background opacity is
+raised substantially so it reads clearly, with larger, darker, bolder
+gap text and near-solid cards keeping everything readable.
