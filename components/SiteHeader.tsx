@@ -17,9 +17,9 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  /* The header is a glass veil over the hero photograph; once the page
-     scrolls, the veil deepens slightly so nav text stays crisp over
-     every section below. */
+  /* The header is transparent over the hero photograph (no glass veil);
+     once the page scrolls it gains a clean solid warm-paper background
+     so the bold nav buttons stay crisp over every section below. */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();

@@ -205,3 +205,17 @@ with glass secondary), a soft dawn halo, staggered entrance, an
 animated underline on "speak louder" and gentle button hover
 effects. The bridge walk, travelling card and investor sections are
 unchanged.
+
+## Update: bold button header, no glass veil
+
+The glass-veil header has been removed. The header is now fully
+transparent over the hero photograph and gains a clean solid warm-paper
+background with a hairline and soft shadow once the page scrolls, so it
+stays readable over dark sections. Navigation type is larger and bold,
+and every nav item is an unmistakable button: a solid pill with a
+deep-green outline, hard offset shadow and green dot that fills green
+and lifts on hover and presses down on click, with a clear keyboard
+focus ring. "Let's connect" stands out further with a gold offset
+shadow. The mobile menu is a solid warm-paper panel of large bold
+button rows. Hero, bridge walk, travelling card and investor sections
+are unchanged.

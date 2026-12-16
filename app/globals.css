@@ -25,7 +25,7 @@
   --sans: var(--font-inter), Arial, sans-serif;
   --radius: 22px;
   --shadow: 0 18px 45px rgba(9, 39, 29, 0.1);
-  --header-h: 72px;
+  --header-h: 80px;
 }
 
 * {
@@ -167,11 +167,14 @@ p {
   background: rgba(255, 253, 247, 0.1);
 }
 
-/* ---------- Header (glass veil over the hero photograph) ----------
- * The header floats over the hero image as a frosted-glass veil: the
- * photograph continues behind it, softened by blur and a warm tint,
- * so header and hero read as one continuous image. On scroll the veil
- * deepens a touch so the nav stays crisp over later sections. */
+/* ---------- Header (bold button navigation, no glass veil) ----------
+ * At the top the header is fully transparent, so the hero photograph
+ * runs uninterrupted behind it — no bar, no blur, no veil. Once the
+ * page scrolls it gains a clean solid warm-paper background with a
+ * hairline and soft shadow so it stays readable over dark sections.
+ * Every nav item is an unmistakable button: a bold pill with a solid
+ * fill, a deep-green outline, a hard offset shadow and a green dot,
+ * which fills green and lifts on hover and presses down on click. */
 
 .site-header {
   position: fixed;
@@ -183,35 +186,25 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 0 clamp(20px, 4.5vw, 56px);
-  background:
-    linear-gradient(180deg, rgba(255, 248, 230, 0.16), rgba(255, 243, 216, 0.08)),
-    radial-gradient(ellipse 60% 180% at 78% -40%, rgba(255, 196, 110, 0.28), transparent 70%);
-  -webkit-backdrop-filter: blur(7px) saturate(1.3);
-  backdrop-filter: blur(7px) saturate(1.3);
-  border-bottom: 1px solid rgba(255, 253, 247, 0.45);
-  box-shadow: 0 1px 0 rgba(120, 84, 32, 0.06), 0 10px 34px rgba(120, 84, 32, 0.08);
-  transition: background 0.35s ease, box-shadow 0.35s ease;
+  gap: 20px;
+  padding: 0 clamp(20px, 3.5vw, 48px);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .site-header.is-scrolled,
 .site-header.is-open {
-  background:
-    linear-gradient(180deg, rgba(252, 246, 231, 0.82), rgba(250, 242, 224, 0.74)),
-    radial-gradient(ellipse 60% 180% at 78% -40%, rgba(255, 196, 110, 0.2), transparent 70%);
-  -webkit-backdrop-filter: blur(18px) saturate(1.12);
-  backdrop-filter: blur(18px) saturate(1.12);
-  border-bottom-color: rgba(255, 253, 247, 0.55);
-  box-shadow: 0 1px 0 rgba(120, 84, 32, 0.08), 0 14px 38px rgba(74, 52, 18, 0.14);
+  background: var(--paper);
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 30px rgba(74, 52, 18, 0.12);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  width: 162px;
+  width: 176px;
   flex: none;
-  filter: drop-shadow(0 1px 8px rgba(255, 246, 224, 0.65));
 }
 
 .brand img {
@@ -223,25 +216,67 @@ p {
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(4px, 1vw, 14px);
-  font-size: 14.5px;
-  font-weight: 550;
-  color: var(--ink);
+  gap: clamp(6px, 0.7vw, 10px);
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--deep);
 }
 
 .nav a {
-  padding: 8px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 16px;
   border-radius: 999px;
-  text-shadow: 0 1px 10px rgba(255, 248, 230, 0.7);
-  transition: color 0.2s ease, background 0.2s ease;
+  background: var(--white);
+  border: 1.5px solid var(--deep);
+  box-shadow: 0 3px 0 var(--deep);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+/* Green dot marks every nav item as a tappable button. */
+.nav a::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--bright);
+  box-shadow: inset 0 0 0 1.5px rgba(9, 39, 29, 0.35);
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
 .nav a:hover {
-  color: var(--deep);
-  background: rgba(255, 253, 247, 0.5);
+  background: var(--green);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--deep);
 }
 
-.nav-mobile-cta {
+.nav a:hover::before {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.nav a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--deep);
+}
+
+.nav a:focus-visible,
+.header-cta:focus-visible,
+.menu-toggle:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.nav .nav-mobile-cta {
   display: none;
 }
 
@@ -249,30 +284,41 @@ p {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: none;
 }
 
 .header-cta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  min-height: 50px;
   background: var(--deep);
-  color: var(--white);
-  padding: 11px 18px;
+  color: #fff;
+  padding: 12px 22px;
   border-radius: 999px;
-  font-size: 14px;
-  font-weight: 650;
-  box-shadow: 0 10px 24px rgba(9, 39, 29, 0.28);
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1.5px solid var(--deep);
+  font-size: 16.5px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--gold), 0 14px 28px rgba(9, 39, 29, 0.25);
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .header-cta:hover {
   background: var(--green);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(11, 141, 67, 0.34);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--gold), 0 18px 34px rgba(11, 141, 67, 0.34);
+}
+
+.header-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--gold), 0 8px 18px rgba(9, 39, 29, 0.22);
 }
 
 .header-cta svg {
-  transition: transform 0.2s ease;
+  transition: transform 0.18s ease;
 }
 
 .header-cta:hover svg {
@@ -281,14 +327,53 @@ p {
 
 .menu-toggle {
   display: none;
-  background: rgba(255, 253, 247, 0.45);
-  border: 1px solid rgba(255, 253, 247, 0.6);
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: var(--white);
+  border: 1.5px solid var(--deep);
   border-radius: 999px;
-  color: var(--ink);
+  box-shadow: 0 3px 0 var(--deep);
+  color: var(--deep);
   cursor: pointer;
-  padding: 8px;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  padding: 0;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.menu-toggle:hover {
+  background: var(--green);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--deep);
+}
+
+.menu-toggle:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--deep);
+}
+
+/* Keep the bold button row uncrowded on smaller laptops. */
+@media (max-width: 1280px) {
+  .brand {
+    width: 156px;
+  }
+
+  .nav {
+    font-size: 15.5px;
+    gap: 6px;
+  }
+
+  .nav a {
+    padding: 9px 13px;
+    gap: 7px;
+  }
+
+  .header-cta {
+    font-size: 15.5px;
+    padding: 11px 18px;
+  }
 }
 
 /* ---------- Hero + 2D bridge journey (photograph scene, animated walker) ---------- */
@@ -2982,7 +3067,7 @@ p {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .nav {
     display: none;
   }
@@ -2995,36 +3080,56 @@ p {
     right: 14px;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
-    padding: 12px 14px 14px;
-    border-radius: 22px;
-    background:
-      linear-gradient(180deg, #fffaf0, #fbf2df),
-      radial-gradient(ellipse 80% 120% at 85% -20%, rgba(255, 196, 110, 0.35), transparent 70%);
-    -webkit-backdrop-filter: blur(20px) saturate(1.15);
-    backdrop-filter: blur(20px) saturate(1.15);
-    border: 1px solid rgba(255, 253, 247, 0.65);
-    box-shadow: 0 24px 54px rgba(74, 52, 18, 0.24);
+    gap: 10px;
+    padding: 16px;
+    border-radius: 24px;
+    background: var(--paper);
+    border: 1.5px solid var(--deep);
+    box-shadow: 0 6px 0 var(--deep), 0 28px 56px rgba(74, 52, 18, 0.24);
   }
 
   .nav-open a {
-    padding: 13px 12px;
-    border-radius: 14px;
-    font-size: 16px;
-    text-shadow: none;
+    justify-content: flex-start;
+    min-height: 54px;
+    padding: 13px 18px;
+    border-radius: 16px;
+    font-size: 17.5px;
+    font-weight: 750;
   }
 
-  .nav-open a:hover {
-    background: rgba(255, 253, 247, 0.65);
+  .nav-open a::after {
+    content: '\2192';
+    margin-left: auto;
+    font-weight: 800;
+    color: var(--green);
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  .nav-open a:hover::after {
+    color: var(--gold);
+    transform: translateX(3px);
   }
 
   .nav-open .nav-mobile-cta {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--green);
-    font-weight: 700;
-    border-bottom: 0;
+    gap: 9px;
+    background: var(--deep);
+    color: #fff;
+    border-color: var(--deep);
+    box-shadow: 0 4px 0 var(--gold);
+  }
+
+  .nav-open .nav-mobile-cta::before {
+    background: var(--gold);
+  }
+
+  .nav-open .nav-mobile-cta::after {
+    content: none;
+  }
+
+  .nav-open .nav-mobile-cta:hover {
+    background: var(--green);
   }
 
   .header-cta {
@@ -3032,9 +3137,11 @@ p {
   }
 
   .menu-toggle {
-    display: block;
+    display: inline-flex;
   }
+}
 
+@media (max-width: 900px) {
   .solution-intro,
   .trust-layout,
   .passport-layout,
