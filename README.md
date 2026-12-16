@@ -189,3 +189,5 @@ The walker himself also matches the man in the original photograph: a
 slim, backlit side-profile figure at the photo's own scale — short dark
 hair, light shirt, dark trousers and dark backpack with subtle golden
 rim light — rather than a large colourful illustration.
+
+- Bridge walker redrawn as a faithful silhouette of the original photograph man (small adult head, slim light shirt, dark trousers/backpack, warm backlit rim light, photo scale), replacing the earlier illustrated figure.
