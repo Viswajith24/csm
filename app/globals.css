@@ -1541,6 +1541,304 @@ p {
   color: var(--mint);
 }
 
+/* Why now: calculator burst transition + reconstructing bridge.
+   A sticky blurred veil and calculator play across a scroll runway
+   at the top of the section, burst, and reveal the statistics.
+   Behind the stats the broken bridge is slowly reconstructed
+   (scroll-driven in SignalsTransition) but never finished — the
+   final segment stays dangling from the crane. */
+.section-signals {
+  isolation: isolate;
+}
+
+.section-signals .container {
+  position: relative;
+  z-index: 2;
+}
+
+.signals-bridge-bg {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.signals-bridge-bg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.calc-overlay {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.calc-spacer {
+  height: 0;
+}
+
+.section-signals.is-armed .calc-spacer {
+  height: 155svh;
+}
+
+/* Ghost statistics drifting behind the calculator; the veil's
+   backdrop blur softens them so the blur itself reads clearly. */
+.calc-ambient {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.calc-ambient span {
+  position: absolute;
+  font-size: clamp(44px, 7vw, 96px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: rgba(168, 217, 169, 0.5);
+  filter: blur(2.5px);
+}
+
+.calc-ambient span:nth-child(even) {
+  color: rgba(224, 165, 46, 0.45);
+}
+
+.calc-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 46%, rgba(224, 165, 46, 0.14), transparent 65%),
+    rgba(5, 22, 15, 1);
+  opacity: 0;
+}
+
+.calc-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 214, 130, 0.85), rgba(224, 165, 46, 0.25) 42%, transparent 70%);
+  opacity: 0;
+}
+
+.calc-ring {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 3px solid rgba(224, 165, 46, 0.9);
+  box-shadow: 0 0 44px rgba(224, 165, 46, 0.45), inset 0 0 44px rgba(24, 185, 90, 0.3);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.25);
+}
+
+.calc-particles {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+}
+
+.calc-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  will-change: transform, opacity;
+}
+
+.calc-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  padding: 0 20px;
+}
+
+.calculator {
+  width: min(348px, 86vw);
+  padding: 22px 22px 24px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, #14503a, #09271d 72%);
+  border: 1px solid rgba(168, 217, 169, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 247, 0.22),
+    inset 0 -14px 28px rgba(0, 0, 0, 0.35),
+    0 34px 70px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.calculator-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.calculator-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.calculator-brand i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, var(--bright), var(--gold));
+  box-shadow: 0 0 12px rgba(24, 185, 90, 0.7);
+}
+
+.calculator-solar {
+  width: 74px;
+  height: 16px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, #2c1f10 0 14px, #4a3517 14px 16px);
+  border: 1px solid rgba(224, 165, 46, 0.4);
+}
+
+.calculator-display {
+  display: grid;
+  gap: 3px;
+  padding: 18px 18px 16px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #071a12, #0b2a1e);
+  border: 1px solid rgba(168, 217, 169, 0.28);
+  box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.65);
+  text-align: right;
+}
+
+.calculator-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.calculator-value {
+  font-size: clamp(40px, 11vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ffd98a;
+  text-shadow: 0 0 22px rgba(224, 165, 46, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator-formula {
+  font-size: 13px;
+  color: rgba(255, 253, 247, 0.72);
+}
+
+.calculator-progress {
+  display: block;
+  height: 5px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.14);
+  overflow: hidden;
+}
+
+.calculator-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--bright));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.calculator-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.calculator-key {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(165deg, #fffdf7, #e9e1cd);
+  color: var(--deep);
+  font-size: 19px;
+  font-weight: 750;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.38), inset 0 1px 0 #ffffff;
+  transition: transform 0.09s ease, background 0.09s ease, box-shadow 0.09s ease;
+}
+
+.calculator-key-op {
+  background: linear-gradient(165deg, #1d6a46, #0f4530);
+  color: var(--mint);
+}
+
+.calculator-key-equals {
+  grid-column: span 2;
+  background: linear-gradient(165deg, #f2bc4a, var(--gold));
+  color: #3a2703;
+  font-size: 23px;
+}
+
+.calculator-key.is-pressed {
+  transform: translateY(3px) scale(0.95);
+  background: linear-gradient(165deg, #ffd98a, var(--gold));
+  color: #3a2703;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38), 0 0 20px rgba(224, 165, 46, 0.65);
+}
+
+.calc-caption {
+  margin: 0;
+  font-size: clamp(19px, 2.6vw, 25px);
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .section-signals.is-armed .calc-spacer {
+    height: 140svh;
+  }
+
+  .calculator {
+    padding: 18px 18px 20px;
+    border-radius: 26px;
+  }
+
+  .calculator-key {
+    height: 47px;
+    font-size: 17px;
+  }
+
+  .signals-bridge-bg {
+    opacity: 0.85;
+  }
+}
+
 .signals-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3514,5 +3812,15 @@ p {
   .trust-flow::before,
   .roadmap::before {
     transform: scaleX(1);
+  }
+
+  /* No calculator transition/runway; bridge stays part-rebuilt. */
+  .calc-overlay {
+    display: none;
+  }
+
+  .section-signals.is-armed .calc-spacer,
+  .calc-spacer {
+    height: 0;
   }
 }

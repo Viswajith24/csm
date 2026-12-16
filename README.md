@@ -251,3 +251,23 @@ path carrying Learn / Practise / Demonstrate / Connect checkpoints.
 The gap section's falling-guy / broken-bridge background opacity is
 raised substantially so it reads clearly, with larger, darker, bolder
 gap text and near-solid cards keeping everything readable.
+
+## Update: calculator burst transition + reconstructing bridge (Why now)
+
+Moving from the gap section into "03 / Why now — The gap is
+measurable" now plays a scroll-driven transition first
+(`components/SignalsTransition.tsx`): the screen blurs behind a
+veil, a calculator pops up centre-screen and calculates the
+section's own sourced figures (42.6% employability, 9% vs 68%
+Day-1 readiness, ~75% not industry-ready, 21% beyond CGPA) with
+keys lighting up, then bursts into a spray of numbers/symbols as
+the blur clears and reveals the statistics page. Scrolling back up
+reassembles it. Behind the statistics, the broken bridge from the
+gap section is slowly reconstructed as the user scrolls — deck
+segments, arch pieces, support pillar, scaffolding, crane and
+deck lights, with the guy walking out along the rebuilt deck. It
+is deliberately never finished: reconstruction caps at ~82%, the
+final segment stays dangling from the crane, and a portion of the
+deck/railing remains broken at the end of the page. All stats,
+sources and caveats are unchanged. Reduced motion skips the
+transition/runway and shows the bridge statically part-rebuilt.
