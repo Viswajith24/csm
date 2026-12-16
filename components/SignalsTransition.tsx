@@ -6,14 +6,19 @@ import { useEffect, useRef, type ReactNode } from 'react';
  * Scroll transition into "03 / Why now — The gap is measurable" plus
  * the section's reconstructing-bridge background.
  *
- * Sequence (all scroll-driven and reversible):
- *  1. A spacer runway at the top of the section pins a blurred veil;
- *     a calculator pops up centre-screen and "calculates" the very
- *     statistics the section is about to show (keys lighting up,
- *     display counting through the sourced figures).
- *  2. At the end of the runway the calculator bursts into a spray of
- *     numbers/symbols, the blur clears and the statistics page is
- *     revealed beneath.
+ * Sequence (calculator is time-based, bridge is scroll-driven):
+ *  1. As soon as the section starts entering the viewport from the
+ *     disconnected page above, a blurred veil covers the screen and
+ *     a calculator pops up centre-screen and starts calculating
+ *     automatically — no further scrolling needed. Over ~2 seconds
+ *     it cycles faster and faster through the very statistics the
+ *     section is about to show, visibly overloading (flashing keys,
+ *     flickering display, intensifying shake).
+ *  2. At the 2-second mark the calculator bursts into a spray of
+ *     numbers/symbols, the blur clears and the statistics page —
+ *     already right there, no scroll runway — is revealed beneath.
+ *     Scrolling back up above the section re-arms it for a replay;
+ *     anchor jumps and entry from below skip straight to revealed.
  *  3. Behind the statistics, the broken bridge from the previous
  *     section is slowly reconstructed as the user scrolls — deck
  *     segments, arch pieces, a support pillar, scaffolding and a
@@ -22,10 +27,14 @@ import { useEffect, useRef, type ReactNode } from 'react';
  *     a portion of the deck/railing remains broken at the end of
  *     the page (reconstruction caps at ~82%).
  *
- * Decorative only (aria-hidden); the statistics content stays in
- * normal DOM order. Reduced motion: no veil/calculator/runway, the
- * bridge is shown statically part-rebuilt, stats fully readable.
+ * Decorative only (aria-hidden, pointer-events none, scroll is
+ * never trapped); the statistics content stays in normal DOM
+ * order. Reduced motion: no veil/calculator, the bridge is shown
+ * statically part-rebuilt, stats fully readable.
  */
+
+/** Total trigger → burst/reveal duration. */
+const CALC_DURATION_MS = 2000;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -72,6 +81,7 @@ const PARTICLES = Array.from({ length: 46 }, (_, i) => {
 
 export default function SignalsTransition({ children }: { children: ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   const calcRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
@@ -95,79 +105,187 @@ export default function SignalsTransition({ children }: { children: ReactNode })
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) section.classList.add('is-armed');
 
-    const container = section.querySelector<HTMLElement>('.container');
     pieceRefs.current = Array.from(
       section.querySelectorAll<SVGGElement>('.rebuild-piece'),
     );
     let raf = 0;
     let visible = true;
-    let p = 0; // calculator transition progress
+    // Calculator state machine: idle (armed above the section) ->
+    // playing (2s time-based overload + burst) -> done (revealed).
+    // Scrolling back up above the section resets done/playing to
+    // idle so the next entry from the disconnected page replays it.
+    type CalcState = 'idle' | 'playing' | 'done';
+    let state: CalcState = reduced ? 'done' : 'idle';
+    let startTime = 0;
+    let finishTimer = 0;
+    let p = reduced ? 1 : 0; // calculator timeline progress
     let q = reduced ? 0.72 : 0; // bridge reconstruction progress
-    let lastKey = -1;
-    let lastSegment = -1;
+    let lastKeyStep = -1;
+    let lastLabel = '';
+    let prevTop = section.getBoundingClientRect().top;
+    let suppressUntil = 0; // anchor jumps skip straight to revealed
 
-    const targets = () => {
+    const setState = (next: CalcState) => {
+      state = next;
+      section.dataset.calcState = next;
+    };
+    setState(state);
+
+    const finish = (now: number) => {
+      window.clearTimeout(finishTimer);
+      if (state === 'playing') {
+        section.dataset.calcDurationMs = String(Math.round(now - startTime));
+      }
+      p = 1;
+      setState('done');
+    };
+    const reset = () => {
+      window.clearTimeout(finishTimer);
+      p = 0;
+      lastKeyStep = -1;
+      lastLabel = '';
+      delete section.dataset.calcDurationMs;
+      setState('idle');
+    };
+
+    // Anchor nav ("Why now") must land usable: never trap the user
+    // in blur on a jump. Suppress the trigger briefly after an
+    // anchor click / hash change to this section.
+    const suppress = () => {
+      suppressUntil = performance.now() + 3000;
+      if (state === 'idle') finish(performance.now());
+    };
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest?.('a[href$="#signals"]');
+      if (anchor) suppress();
+    };
+    const onHashChange = () => {
+      if (window.location.hash === '#signals') suppress();
+    };
+    document.addEventListener('click', onClick, true);
+    window.addEventListener('hashchange', onHashChange);
+    if (window.location.hash === '#signals') suppress();
+
+    // If the page loads already at/past the section (reload mid-page,
+    // anchor landing, entry from below), reveal immediately.
+    if (!reduced && state === 'idle' && prevTop <= window.innerHeight * 0.82) {
+      finish(performance.now());
+    }
+
+    const checkPosition = () => {
+      if (reduced) return;
+      const vh = window.innerHeight;
+      const rect = section.getBoundingClientRect();
+      const top = rect.top;
+      const triggerY = vh * 0.82; // section begins entering viewport
+      if (state === 'idle') {
+        const crossingDown = prevTop > triggerY && top <= triggerY;
+        if (crossingDown && top > -vh * 0.45) {
+          if (performance.now() < suppressUntil) {
+            finish(performance.now());
+          } else {
+            // Start calculating NOW; the 2s timeline runs on time,
+            // whether or not the user keeps scrolling.
+            startTime = performance.now();
+            section.dataset.calcTriggerAt = String(Math.round(startTime));
+            setState('playing');
+            // Guarantee the reveal at 2s even if rAF is throttled.
+            finishTimer = window.setTimeout(
+              () => finish(performance.now()),
+              CALC_DURATION_MS,
+            );
+          }
+        } else if (top <= -vh * 0.45) {
+          // Jumped deep into/past the section, or entered from
+          // below: reveal, never blur-trap.
+          finish(performance.now());
+        }
+      } else if (top > vh * 0.98) {
+        // Back above the section (disconnected page): re-arm.
+        reset();
+      } else if (state === 'playing' && rect.bottom < 0) {
+        // Scrolled right past during the 2s: reveal instantly.
+        finish(performance.now());
+      }
+      prevTop = top;
+    };
+    window.addEventListener('scroll', checkPosition, { passive: true });
+    window.addEventListener('resize', checkPosition);
+
+    const bridgeTarget = () => {
+      if (reduced) return 0.72;
       const vh = window.innerHeight;
       const rect = section.getBoundingClientRect();
       const d = -rect.top; // px scrolled past the section top
-      const containerTop = container
-        ? container.getBoundingClientRect().top - rect.top
-        : rect.height * 0.5;
-      // Burst completes as the stats headline settles below the header.
-      const dEnd = Math.max(240, containerTop - vh * 0.14);
-      const pT = reduced ? 1 : clamp01(d / dEnd);
       // Reconstruction runs while the stats are read, finishing its
-      // (capped) journey as the section bottom reaches the viewport.
-      const qStart = dEnd * 0.92;
-      const qEnd = Math.max(qStart + 240, rect.height - vh * 0.72);
-      const qT = reduced ? 0.72 : clamp01((d - qStart) / (qEnd - qStart));
-      return { pT, qT };
+      // (capped) journey as the section bottom nears the viewport.
+      const qEnd = Math.max(240, rect.height - vh * 0.72);
+      return clamp01((d + vh * 0.05) / qEnd);
     };
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (!visible && !reduced) return;
-      const { pT, qT } = targets();
-      p += (pT - p) * 0.11;
+      if (state === 'playing') {
+        p = clamp01((now - startTime) / CALC_DURATION_MS);
+        if (p >= 1) finish(now);
+      }
+      if (overlayRef.current) {
+        overlayRef.current.style.visibility =
+          state === 'playing' ? 'visible' : 'hidden';
+      }
+      if (!visible && state !== 'playing' && !reduced) return;
+      const qT = bridgeTarget();
       q += (qT - q) * 0.09;
-      if (Math.abs(pT - p) < 0.0004) p = pT;
       if (Math.abs(qT - q) < 0.0004) q = qT;
 
-      /* ----- calculator transition ----- */
-      const pop = easeOutBack(clamp01(p / 0.14));
-      const calcPhase = clamp01((p - 0.14) / 0.56);
-      const anticipation = clamp01((p - 0.7) / 0.12);
+      /* ----- calculator transition (2s timeline) ----- */
+      // 0-140ms pop in, 100ms-1.36s calculating (accelerating),
+      // 1.24-1.64s overload, 1.64-2s burst + reveal.
+      const pop = easeOutBack(clamp01(p / 0.07));
+      const calcPhase = clamp01((p - 0.05) / 0.63);
+      const anticipation = clamp01((p - 0.62) / 0.2);
       const burst = clamp01((p - 0.82) / 0.18);
       const burstEase = easeOutCubic(burst);
-      const veilIn = clamp01(p / 0.1);
+      const veilIn = clamp01(p / 0.06);
 
       if (veilRef.current) {
         const blur = 16 * veilIn * (1 - burstEase);
-        veilRef.current.style.opacity = String(0.5 * veilIn * (1 - burstEase));
+        veilRef.current.style.opacity = String(0.55 * veilIn * (1 - burstEase));
         veilRef.current.style.backdropFilter = `blur(${blur.toFixed(1)}px) saturate(1.15)`;
         veilRef.current.style.setProperty('-webkit-backdrop-filter', `blur(${blur.toFixed(1)}px) saturate(1.15)`);
       }
       if (calcRef.current) {
-        const idleBob = Math.sin(now / 620) * 5 * (1 - burst);
-        const shake = anticipation > 0 && burst === 0
-          ? Math.sin(now / 34) * 3.2 * anticipation
-          : 0;
+        const idleBob = Math.sin(now / 620) * 5 * (1 - burst) * (1 - anticipation);
+        // Shake builds through the calculation and turns violent
+        // as it overloads, right before the burst.
+        const shakeAmp = burst > 0
+          ? 0
+          : Math.pow(calcPhase, 3) * 2.2 + anticipation * 4.6;
+        const shakeX = Math.sin(now / 29) * shakeAmp;
+        const shakeY = Math.cos(now / 37) * shakeAmp * 0.6;
         const tilt = lerp(-5, -1.5, calcPhase) + Math.sin(now / 900) * 0.7 + burst * 7;
-        const scale = Math.max(0.001, pop) * (1 + anticipation * 0.05 + burst * 0.5);
+        const scale = Math.max(0.001, pop) * (1 + anticipation * 0.06 + burst * 0.5);
         calcRef.current.style.transform =
-          `translate(${shake.toFixed(1)}px, ${(idleBob - burst * 26).toFixed(1)}px) ` +
+          `translate(${shakeX.toFixed(1)}px, ${(idleBob + shakeY - burst * 26).toFixed(1)}px) ` +
           `rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         calcRef.current.style.opacity = String(clamp01(pop) * (1 - burst * 1.25));
+        const heatFlicker = anticipation > 0
+          ? 1 + anticipation * (0.14 + 0.1 * Math.sin(now / 31))
+          : 1;
         calcRef.current.style.filter =
-          `blur(${(burst * 7).toFixed(1)}px) drop-shadow(0 30px 60px rgba(0,0,0,${(0.45 + anticipation * 0.25).toFixed(2)}))`;
-        calcRef.current.style.visibility = p <= 0.001 || burst >= 1 ? 'hidden' : 'visible';
+          `blur(${(burst * 7).toFixed(1)}px) brightness(${heatFlicker.toFixed(3)}) ` +
+          `drop-shadow(0 30px 60px rgba(0,0,0,${(0.45 + anticipation * 0.25).toFixed(2)})) ` +
+          `drop-shadow(0 0 ${(anticipation * 42).toFixed(0)}px rgba(224,165,46,${(anticipation * 0.75).toFixed(2)}))`;
+        calcRef.current.style.visibility = state === 'playing' ? 'visible' : 'hidden';
       }
       if (captionRef.current) {
-        captionRef.current.style.opacity = String(clamp01((p - 0.1) / 0.08) * (1 - clamp01((p - 0.74) / 0.08)));
-        const dots = '.'.repeat(1 + (Math.floor(now / 420) % 3));
-        captionRef.current.textContent = anticipation > 0.4
+        captionRef.current.style.opacity = String(clamp01((p - 0.04) / 0.06) * (1 - clamp01((p - 0.8) / 0.06)));
+        const dots = '.'.repeat(1 + (Math.floor(now / 180) % 3));
+        captionRef.current.textContent = burst > 0
           ? 'The gap is…'
-          : `Measuring the gap${dots}`;
+          : anticipation > 0.35
+            ? `Overloading${dots}`
+            : `Measuring the gap${dots}`;
       }
       if (ambientRef.current) {
         ambientRef.current.style.opacity = String(veilIn * (1 - burstEase));
@@ -193,34 +311,63 @@ export default function SignalsTransition({ children }: { children: ReactNode })
       });
 
       /* ----- calculator display + keys ----- */
-      const segIndex = Math.min(SEGMENTS.length - 1, Math.floor(calcPhase * SEGMENTS.length));
-      const segT = clamp01(calcPhase * SEGMENTS.length - segIndex);
+      // Figures cycle twice through the four sourced stats, faster
+      // and faster (accelerating slot rate) as it overloads.
+      const slotFloat = Math.pow(calcPhase, 1.35) * SEGMENTS.length * 2;
+      const segIndex = Math.floor(slotFloat) % SEGMENTS.length;
+      const segT = clamp01(slotFloat - Math.floor(slotFloat));
       const seg = SEGMENTS[segIndex];
-      if (labelRef.current && segIndex !== lastSegment) {
-        labelRef.current.textContent = seg.label;
-        if (formulaRef.current) formulaRef.current.textContent = seg.formula;
-        lastSegment = segIndex;
+      const overloadLabel =
+        anticipation > 0.65 && Math.floor(now / 90) % 3 === 0
+          ? '⚠ Overload'
+          : seg.label;
+      if (labelRef.current && overloadLabel !== lastLabel) {
+        labelRef.current.textContent = overloadLabel;
+        if (formulaRef.current) {
+          formulaRef.current.textContent =
+            overloadLabel === seg.label ? seg.formula : 'too many signals…';
+        }
+        lastLabel = overloadLabel;
       }
       if (valueRef.current) {
-        if (anticipation > 0.55) {
-          valueRef.current.textContent = '= ?';
+        if (anticipation > 0.72) {
+          valueRef.current.textContent =
+            Math.floor(now / 80) % 2 === 0 ? '= ?' : 'ERROR';
         } else {
-          const counted = lerp(seg.from, seg.to, easeInOut(segT));
+          const jitter = anticipation > 0 ? Math.sin(now / 23) * anticipation * 2.5 : 0;
+          const counted = Math.max(
+            0,
+            lerp(seg.from, seg.to, easeInOut(segT)) + jitter,
+          );
           valueRef.current.textContent =
             `${seg.prefix}${counted.toFixed(seg.decimals)}${seg.suffix}`;
         }
+        // Display flickers as the heat builds.
+        valueRef.current.style.opacity = String(
+          anticipation > 0.3 && Math.floor(now / 47) % 5 === 0 ? 0.45 : 1,
+        );
       }
       if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${calcPhase.toFixed(3)})`;
+        barRef.current.style.transform =
+          `scaleX(${Math.min(1, calcPhase * 1.04 + anticipation * 0.04).toFixed(3)})`;
+        barRef.current.style.filter =
+          `brightness(${(1 + anticipation * 0.7).toFixed(2)})`;
       }
-      const activeKey = burst > 0 || p < 0.14
-        ? -1
-        : Math.floor(calcPhase * 44 + now / 260) % KEYS.length;
-      if (activeKey !== lastKey) {
+      // Keys flash ever faster; extra keys join in during overload.
+      const keyInterval = lerp(170, 42, Math.max(calcPhase, anticipation));
+      const keyStep = burst > 0 || p < 0.05 ? -1 : Math.floor(now / keyInterval);
+      if (keyStep !== lastKeyStep) {
+        const active = new Set<number>();
+        if (keyStep >= 0) {
+          active.add(keyStep % KEYS.length);
+          if (calcPhase > 0.5) active.add((keyStep * 7 + 3) % KEYS.length);
+          if (anticipation > 0.25) active.add((keyStep * 11 + 5) % KEYS.length);
+          if (anticipation > 0.7) active.add(KEYS.length - 1); // "=" held down
+        }
         keyRefs.current.forEach((el, i) => {
-          el?.classList.toggle('is-pressed', i === activeKey);
+          el?.classList.toggle('is-pressed', active.has(i));
         });
-        lastKey = activeKey;
+        lastKeyStep = keyStep;
       }
 
       /* ----- bridge reconstruction (capped: never finished) ----- */
@@ -288,7 +435,12 @@ export default function SignalsTransition({ children }: { children: ReactNode })
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(finishTimer);
       intersection.disconnect();
+      document.removeEventListener('click', onClick, true);
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('scroll', checkPosition);
+      window.removeEventListener('resize', checkPosition);
       section.classList.remove('is-armed');
     };
   }, []);
@@ -456,8 +608,9 @@ export default function SignalsTransition({ children }: { children: ReactNode })
         </svg>
       </div>
 
-      {/* Calculator transition overlay (sticky, above the stats). */}
-      <div className="calc-overlay" aria-hidden="true">
+      {/* Calculator transition overlay (fixed, above the stats;
+          shown only during the 2s sequence). */}
+      <div ref={overlayRef} className="calc-overlay" aria-hidden="true">
         <div ref={ambientRef} className="calc-ambient">
           <span style={{ left: '7%', top: '18%' }}>42.6%</span>
           <span style={{ right: '8%', top: '24%' }}>68%</span>
@@ -519,9 +672,6 @@ export default function SignalsTransition({ children }: { children: ReactNode })
           <p ref={captionRef} className="calc-caption">Measuring the gap…</p>
         </div>
       </div>
-
-      {/* Runway the transition plays across before the stats settle. */}
-      <div className="calc-spacer" aria-hidden="true" />
 
       {children}
     </section>
