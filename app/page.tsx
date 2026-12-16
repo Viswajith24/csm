@@ -17,7 +17,7 @@ import {
   UserRoundCheck,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
-import Bridge3D from '@/components/Bridge3D';
+import Bridge2D from '@/components/Bridge2D';
 import Model3D from '@/components/Model3D';
 import {
   AudienceTabs,
@@ -28,7 +28,7 @@ import {
 } from '@/components/InvestorInteractive';
 
 /**
- * Investor narrative below the 3D bridge hero:
+ * Investor narrative below the 2D bridge hero:
  * the gap → why now (sourced signals) → solution → ecosystem → who it
  * serves → trust moat → Career Passport vision → business model →
  * roadmap → sunset finale. All copy, stats and caveats are the site's
@@ -39,7 +39,7 @@ export default function Home() {
     <main id="top">
       <SiteHeader />
       <ChapterProgress />
-      <Bridge3D />
+      <Bridge2D />
 
       {/* Message band + marquee */}
       <section className="section message-section">

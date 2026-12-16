@@ -251,7 +251,7 @@ p {
   padding: 8px;
 }
 
-/* ---------- Hero + 3D bridge journey (living cinematic world) ---------- */
+/* ---------- Hero + 2D bridge journey (photograph scene, animated walker) ---------- */
 
 .hero-journey {
   --dusk: 0;
@@ -408,19 +408,207 @@ p {
   display: none;
 }
 
-.bridge-canvas {
+/* --- 2D bridge scene: original photograph + animated walker --- */
+
+.bridge2d-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 103%;
+  aspect-ratio: 1492 / 1054;
+  will-change: transform;
+}
+
+.bridge2d-photo-img {
+  object-fit: cover;
+}
+
+/* Feathered sky patch over the man baked into the photograph, matched
+   to the sunset sky with the railing/deck lines redrawn, so the
+   animated 2D guy is the only person on the bridge. */
+.bridge2d-patch {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 86.2%,
+      rgba(96, 64, 32, 0.55) 86.9%,
+      rgba(96, 64, 32, 0.55) 87.7%,
+      transparent 88.3%,
+      transparent 91.4%,
+      rgba(96, 64, 32, 0.45) 92%,
+      transparent 92.8%,
+      transparent 96.2%,
+      rgba(74, 48, 26, 0.7) 96.9%,
+      rgba(128, 90, 52, 0.85) 100%
+    ),
+    linear-gradient(100deg, #fdeabd 0%, #fff0c2 55%, #fef3c8 100%);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, black 30%, black 70%, transparent),
+    linear-gradient(180deg, transparent, black 18%, black 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, black 30%, black 70%, transparent),
+    linear-gradient(180deg, transparent, black 18%, black 100%);
+  mask-composite: intersect;
+}
+
+.bridge2d-sunwash {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 42% 46% at 63% 58%,
+    rgba(255, 196, 96, 0.28),
+    transparent 68%
+  );
 }
 
-.bridge-canvas canvas {
+.bridge2d-birds {
+  position: absolute;
+  left: 0;
+  top: 30%;
+  width: 100%;
+  height: 130px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.bridge2d-bird path {
+  stroke: #7a5a34;
+  stroke-linecap: round;
+}
+
+.bridge2d-bird {
+  animation: bridge2d-bird-drift 58s linear infinite;
+}
+
+.bridge2d-bird-a { --bird-y: 26px; animation-duration: 54s; animation-delay: -18s; }
+.bridge2d-bird-b { --bird-y: 58px; animation-duration: 72s; animation-delay: -44s; }
+.bridge2d-bird-c { --bird-y: 88px; animation-duration: 88s; animation-delay: -63s; }
+
+@keyframes bridge2d-bird-drift {
+  from { transform: translate(-90px, var(--bird-y, 30px)); }
+  to { transform: translate(1520px, calc(var(--bird-y, 30px) - 34px)); }
+}
+
+.bridge2d-guy {
+  --guy-w: clamp(76px, 8.6vw, 104px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: var(--guy-w);
+  margin-left: calc(var(--guy-w) / -2);
+  margin-top: calc(var(--guy-w) * -1.287);
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 6px 10px rgba(74, 44, 12, 0.25));
+}
+
+.bridge2d-guy-flip {
+  transform-origin: 50% 62%;
+  transition: transform 0.38s ease;
+}
+
+.bridge2d-guy-svg {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.bridge-fallback-photo {
-  object-fit: cover;
+.guy-shadow { fill: rgba(60, 35, 10, 0.34); }
+.guy-skin { fill: #a9714b; }
+.guy-hair { fill: #2b211c; }
+.guy-eye { fill: #241a14; }
+.guy-nose, .guy-brow, .guy-mouth {
+  stroke: #7c4f2e;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.guy-shirt { fill: #189a50; }
+.guy-collar { fill: #0f7a3e; }
+.guy-belt { fill: #1d2a4a; }
+.guy-sleeve {
+  stroke: #189a50;
+  stroke-width: 11;
+  stroke-linecap: round;
+  fill: none;
+}
+.guy-skin-line {
+  stroke: #a9714b;
+  stroke-width: 8.5;
+  stroke-linecap: round;
+  fill: none;
+}
+.guy-thigh {
+  stroke: #26355c;
+  stroke-width: 13;
+  stroke-linecap: round;
+  fill: none;
+}
+.guy-shin {
+  stroke: #2c3d68;
+  stroke-width: 10.5;
+  stroke-linecap: round;
+  fill: none;
+}
+.guy-shoe { fill: #f7f3ea; }
+.guy-shoe-sole {
+  stroke: #d99a2b;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  fill: none;
+}
+.guy-pack { fill: #d99a2b; }
+.guy-pack-flap { fill: #c4831f; }
+.guy-pack-pocket { fill: #b97718; }
+.guy-pack-strap {
+  stroke: #8a5a14;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.guy-far { opacity: 0.72; }
+
+/* Connector from his feet down to the travelling text card. */
+.bridge2d-stem {
+  position: absolute;
+  z-index: 2;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(217, 154, 43, 0.9), rgba(217, 154, 43, 0.25));
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.bridge2d-stem::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--white);
+  transform: translateX(-50%);
+  box-shadow: 0 3px 8px rgba(74, 44, 12, 0.35);
+}
+
+.bridge2d-stage .journey-progress,
+.bridge2d-stage .scroll-hint {
+  z-index: 5;
+}
+
+.hero-journey-static .bridge2d-stem,
+.hero-journey-static .bridge2d-birds {
+  display: none;
 }
 
 .bridge-endpoint {
@@ -447,15 +635,19 @@ p {
 }
 
 .journey-stages {
+  /* Travelling stage card: JS translates it along under the walker. */
   position: absolute;
-  left: clamp(16px, 4.5vw, 64px);
-  bottom: 76px;
-  z-index: 2;
-  width: min(360px, calc(100vw - 48px));
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: min(340px, calc(100vw - 40px));
+  height: 178px;
   pointer-events: none;
+  will-change: transform;
 }
 
 .hero-journey-static .journey-stages {
+  height: auto;
   position: absolute;
   top: calc(100% + 20px);
   left: clamp(16px, 4.5vw, 64px);
@@ -477,8 +669,7 @@ p {
 
 .journey-stage {
   position: absolute;
-  left: 0;
-  bottom: 0;
+  inset: 0;
   width: 100%;
   padding: 20px 22px;
   border-radius: var(--radius);
@@ -2840,9 +3031,8 @@ p {
   }
 
   .journey-stages {
-    bottom: 72px;
-    left: 16px;
-    width: min(262px, calc(100vw - 120px));
+    width: min(258px, calc(100vw - 24px));
+    height: 132px;
   }
 
   .journey-stage {

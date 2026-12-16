@@ -161,3 +161,26 @@ reading-progress bar tracking where you are:
 Interactive pieces live in `components/InvestorInteractive.tsx`; all animation
 respects `prefers-reduced-motion`, pauses off-screen where applicable, and
 the page remains fully responsive with no horizontal overflow.
+
+## Update: 2D bridge walk with travelling stage card
+
+The hero walking scene is back to a 2D image, as in the original version:
+the sunset bridge photograph (`public/assets/bridge-campus-to-work.png`) is
+the full-bleed hero scene, and an animated 2D character
+(`components/Bridge2D.tsx`, inline SVG — no new assets) walks across its
+deck as you scroll, from the university to the corporate office, turning
+and walking back towards college when you scroll up. He only walks while
+scrolling and eases into a standing pose at rest. The man baked into the
+photograph is covered by a feathered sky patch matched to the photo, so
+the animated walker is the only person on the bridge.
+
+The stage text card now travels with him: it starts under him at the
+bottom-left ("Where you begin."), slides along beneath him mid-bridge
+("What you can do.") and ends at the bottom-right near the office
+("Where you go."), reversing with him on the way back, with a connector
+from his feet to the card and the University → Corporate office progress
+bar below. On phones the photograph pans to follow him so he never walks
+off-screen. Reduced-motion users get a static scene with all three stage
+texts. The 3D models below the hero (`components/Model3D.tsx`) and the
+investor-narrative sections are unchanged; `components/Bridge3D.tsx` has
+been removed.
