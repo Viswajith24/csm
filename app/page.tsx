@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import Bridge2D from '@/components/Bridge2D';
+import GapFallingBackground from '@/components/GapFallingBackground';
 import Model3D from '@/components/Model3D';
 import {
   AudienceTabs,
@@ -70,6 +71,7 @@ export default function Home() {
 
       {/* 02 — The gap */}
       <section className="section problem-section" id="why">
+        <GapFallingBackground />
         <div className="container">
           <div className="section-head reveal">
             <p className="eyebrow eyebrow-dark">

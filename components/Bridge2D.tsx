@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 /**
@@ -127,14 +127,14 @@ export default function Bridge2D() {
 
       /* Cover-fit the photograph with a little extra zoom, then pan it
          so the guy stays in frame (camera follow on narrow screens). */
-      const zoom = mobile ? 1.14 : 1.03;
+      const zoom = mobile ? 1.08 : 1.0;
       const scale = Math.max(W / IMG_W, H / IMG_H) * zoom;
       const imgW = IMG_W * scale;
       const imgH = IMG_H * scale;
       const guyImgX = lerp(START_X, END_X, progress) * imgW;
       const desiredGuyX = lerp(mobile ? 0.32 : 0.16, mobile ? 0.68 : 0.84, progress) * W;
       const offsetX = clamp(desiredGuyX - guyImgX, Math.min(0, W - imgW), 0);
-      const deckTargetY = (mobile ? 0.6 : 0.605) * H;
+      const deckTargetY = (mobile ? 0.6 : 0.618) * H;
       const offsetY = clamp(deckTargetY - DECK_Y * imgH, Math.min(0, H - imgH), 0);
       const guyX = offsetX + guyImgX;
       const deckY = offsetY + DECK_Y * imgH;
@@ -482,14 +482,6 @@ export default function Bridge2D() {
             A career platform connecting practical skill development, evidence of
             capability and meaningful opportunities.
           </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#ecosystem">
-              Explore CareerStarts <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a className="button button-ghost" href="#why">
-              Why a different approach? <ArrowDown size={15} aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </div>
     </section>

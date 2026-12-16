@@ -219,3 +219,18 @@ focus ring. "Let's connect" stands out further with a gold offset
 shadow. The mobile menu is a solid warm-paper panel of large bold
 button rows. Hero, bridge walk, travelling card and investor sections
 are unchanged.
+
+## Update: logo badge, extended hero image, falling-guy gap background
+
+The CareerStarts logo now sits on a solid cream pill badge (matching the
+nav buttons) and the hero photograph is scaled slightly smaller, so the
+logo no longer merges with the university tower. The hero "Explore
+CareerStarts" / "Why a different approach?" buttons have been removed
+and the copy rebalanced. The bridge photograph now extends through the
+manifesto section ("Don't just learn. Make skills visible.") under a
+warm cream veil, with larger, darker text for readability, fading into
+the marquee. The gap section gained a low-opacity background scene
+(`components/GapFallingBackground.tsx`, inline SVG): the bridge is
+broken in the middle and the same guy falls through the break,
+continuing to fall (with a slow tumble) as the user scrolls through
+the section, reversing on scroll up; static under reduced motion.
