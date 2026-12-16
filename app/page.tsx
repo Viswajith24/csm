@@ -44,6 +44,33 @@ export default function Home() {
 
       {/* Message band + marquee */}
       <section className="section message-section">
+        {/* Bridge-arch path continuing the hero scene, with the four
+            journey checkpoints along it. Decorative only. */}
+        <svg className="message-arch" viewBox="0 0 1240 300" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="message-arch-line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#0b8d43" />
+              <stop offset="0.55" stopColor="#e0a52e" />
+              <stop offset="1" stopColor="#18b95a" />
+            </linearGradient>
+          </defs>
+          <path d="M-20 286 Q 620 -60 1260 286" fill="none" stroke="rgba(9,39,29,0.16)" strokeWidth="26" strokeLinecap="round" />
+          <path d="M-20 272 Q 620 -74 1260 272" fill="none" stroke="url(#message-arch-line)" strokeWidth="4" strokeLinecap="round" strokeDasharray="1 14" />
+          {[
+            { x: 215, y: 128, label: 'Learn' },
+            { x: 470, y: 66, label: 'Practise' },
+            { x: 725, y: 60, label: 'Demonstrate' },
+            { x: 980, y: 112, label: 'Connect' },
+          ].map((pt) => (
+            <g key={pt.label}>
+              <circle cx={pt.x} cy={pt.y} r="17" fill="rgba(255,253,247,0.9)" stroke="#0b8d43" strokeWidth="2.5" />
+              <circle cx={pt.x} cy={pt.y} r="6.5" fill="#e0a52e" />
+              <text x={pt.x} y={pt.y - 30} textAnchor="middle" fontSize="19" fontWeight="750" letterSpacing="2.5" fill="#09271d" style={{ textTransform: 'uppercase' }}>
+                {pt.label.toUpperCase()}
+              </text>
+            </g>
+          ))}
+        </svg>
         <div className="container message-layout reveal">
           <p className="eyebrow eyebrow-dark">
             <span aria-hidden="true" /> A different way to move forward

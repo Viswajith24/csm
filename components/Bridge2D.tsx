@@ -127,13 +127,20 @@ export default function Bridge2D() {
 
       /* Cover-fit the photograph with a little extra zoom, then pan it
          so the guy stays in frame (camera follow on narrow screens). */
-      const zoom = mobile ? 1.08 : 1.0;
+      /* Slight desktop zoom gives pan slack so the scene can shift
+         left, moving the university tower away from the plain logo
+         and leaving pale sky behind it. */
+      const zoom = mobile ? 1.08 : 1.055;
       const scale = Math.max(W / IMG_W, H / IMG_H) * zoom;
       const imgW = IMG_W * scale;
       const imgH = IMG_H * scale;
       const guyImgX = lerp(START_X, END_X, progress) * imgW;
       const desiredGuyX = lerp(mobile ? 0.32 : 0.16, mobile ? 0.68 : 0.84, progress) * W;
-      const offsetX = clamp(desiredGuyX - guyImgX, Math.min(0, W - imgW), 0);
+      const offsetX = clamp(
+        desiredGuyX - guyImgX - (mobile ? 0 : 46),
+        Math.min(0, W - imgW),
+        0,
+      );
       const deckTargetY = (mobile ? 0.6 : 0.618) * H;
       const offsetY = clamp(deckTargetY - DECK_Y * imgH, Math.min(0, H - imgH), 0);
       const guyX = offsetX + guyImgX;
